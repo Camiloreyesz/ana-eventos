@@ -3,9 +3,9 @@
 *Documento de traspaso. Estado al 25 de octubre de 2026. Léelo antes de trabajar en esta web.*
 
 > ## Enlaces clave
-> - **Página para editar el contenido (panel):** https://ana-eventos.netlify.app/admin/
+> - **Página para editar el contenido (panel):** https://eventos.anarestaurante.com/admin/ (también funciona https://ana-eventos.netlify.app/admin/)
 >   Se entra con **Iniciar sesión con GitHub** (cuenta de Camilo: `Camiloreyesz`). Ahí se cambian precios, platos, textos, categorías y el WhatsApp. Al pulsar **Publicar → Publicar ahora**, la web se actualiza en 1–2 minutos.
-> - **Web pública:** https://ana-eventos.netlify.app
+> - **Web pública:** https://eventos.anarestaurante.com (dominio propio desde el 9 dic 2026; la dirección netlify.app sigue funcionando)
 > - **Código (GitHub):** https://github.com/Camiloreyesz/ana-eventos
 > - **Hosting (Netlify):** https://app.netlify.com/projects/ana-eventos
 
@@ -14,8 +14,8 @@
 Landing pública y bilingüe (español / inglés) que reúne los **portafolios de eventos de Ana Caribe + Asia**, restaurante del Grupo Empresarial Munay en Cartagena (sede Centro). Reemplaza el envío de 8 PDF por separado: un solo enlace, siempre actualizado, que se ve bien en el celular y lleva al cliente directo a WhatsApp.
 
 - **Responsable:** Camilo Reyes, diseñador gráfico y líder creativo del grupo. Hoy es el único que edita.
-- **Web pública:** https://ana-eventos.netlify.app (redirige a `/es/` o `/en/` según el idioma del navegador)
-- **Panel de edición:** https://ana-eventos.netlify.app/admin/ (inicio de sesión con GitHub)
+- **Web pública:** https://eventos.anarestaurante.com (redirige a `/es/` o `/en/` según el idioma del navegador)
+- **Panel de edición:** https://eventos.anarestaurante.com/admin/ (inicio de sesión con GitHub)
 - **Código:** https://github.com/Camiloreyesz/ana-eventos (rama `main`)
 - **Hosting:** Netlify, proyecto `ana-eventos`
 
@@ -101,7 +101,7 @@ Tomada de los PDF 2026 y del Manual de Marca de Ana (2022).
 
 ## 7. Cómo trabajar en este proyecto
 
-**Cambios de contenido** (precios, platos, textos): los hace Camilo desde el panel https://ana-eventos.netlify.app/admin/, o se editan los JSON y se suben a `main`. Netlify publica en 1–2 minutos.
+**Cambios de contenido** (precios, platos, textos): los hace Camilo desde el panel https://eventos.anarestaurante.com/admin/, o se editan los JSON y se suben a `main`. Netlify publica en 1–2 minutos.
 
 Ruta típica en el panel para cambiar un precio: **Portafolios** → abrir el portafolio → **Planes** → desplegar el plan (flecha ›) → **Precios** → **Valor** (solo números, ej. `135000`) → **Publicar → Publicar ahora**. Para ocultar sin borrar, apagar **Visible en el sitio**.
 
@@ -133,3 +133,10 @@ Ruta típica en el panel para cambiar un precio: **Portafolios** → abrir el po
 - Dar opciones con una recomendación. Si algo puede salir caro o complicado, decirlo con respeto.
 - No inventar datos comerciales: precios, platos y condiciones salen de sus PDF o de su confirmación.
 - Al terminar: una o dos frases sobre qué quedó hecho y qué falta.
+
+## 10. Actualización 9 dic 2026 (plan Pro de Netlify)
+- Se apagó el badge "Powered by Netlify" (Project configuration > General).
+- Web Analytics activado (incluido en el plan; sin scripts ni cookies).
+- Dominio propio: CNAME `eventos` → `ana-eventos.netlify.app` y TXT `subdomain-owner-verification` en el Zone Editor del cPanel de anarestaurante.com (DNS en servidores dizinc/HostDime, panel server.softparking.com.co). No se tocó ningún otro registro.
+- `SITE_URL=https://eventos.anarestaurante.com` en variables de Netlify (contexto production).
+- Agregados apple-touch-icon.png y favicon.ico.

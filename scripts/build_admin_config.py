@@ -161,8 +161,8 @@ config = {
     # Solo se usa al probar en el computador (localhost); en la web real se ignora.
     "local_backend": True,
     "locale": "es",
-    "site_url": "https://ana-eventos.netlify.app",
-    "display_url": "https://ana-eventos.netlify.app",
+    "site_url": "https://eventos.anarestaurante.com",
+    "display_url": "https://eventos.anarestaurante.com",
     "logo_url": "/logo-ana.png",
     "media_folder": "web/public/uploads",
     "public_folder": "/uploads",

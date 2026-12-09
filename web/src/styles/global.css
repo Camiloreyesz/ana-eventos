@@ -337,3 +337,6 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
   border-radius: var(--radius); font-size: 0.9375rem; line-height: 1.5; color: var(--ink);
 }
 .price-note svg { flex: none; margin-top: 1px; color: var(--accent); }
+
+/* Encuesta: sin botón flotante de WhatsApp para no tapar las opciones */
+.is-survey .wa-float { display: none !important; }

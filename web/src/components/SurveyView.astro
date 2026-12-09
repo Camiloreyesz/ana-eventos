@@ -1,0 +1,207 @@
+---
+// Encuesta anónima "¿Cómo nos conociste?" (una sola vista).
+// Las respuestas llegan a Netlify Forms (formulario "como-nos-conociste").
+// Los valores se guardan siempre en español para que las respuestas de ambos
+// idiomas se puedan sumar; solo cambian las etiquetas que ve la persona.
+import Base from '../layouts/Base.astro';
+import { type Lang } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const es = lang === 'es';
+const path = es ? '/es/encuesta/' : '/en/survey/';
+
+const T = es
+  ? {
+      title: '¿Cómo nos conociste? | Ana Caribe + Asia',
+      desc: 'Una pregunta rápida y anónima para conocer cómo llegaste a Ana Caribe + Asia.',
+      eyebrow: 'Ana Caribe + Asia',
+      h1: '¿Cómo nos conociste?',
+      intro: 'Son tres preguntas y toma menos de un minuto. Nos ayuda a saber dónde contar lo que hacemos.',
+      anon: 'Es anónima: no pedimos tu nombre ni tus datos de contacto.',
+      q1: '¿Cómo supiste de Ana?',
+      other: '¿Cuál?',
+      q2: 'Tu edad',
+      q3: 'Sexo',
+      send: 'Enviar respuesta',
+      sending: 'Enviando…',
+      thanksTitle: '¡Gracias!',
+      thanksText: 'Tu respuesta nos ayuda mucho. Te esperamos pronto en Ana.',
+      back: 'Ver experiencias y eventos',
+      error: 'No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo de nuevo.',
+      required: 'Elige una opción en cada pregunta.',
+    }
+  : {
+      title: 'How did you hear about us? | Ana Caribe + Asia',
+      desc: 'A quick, anonymous question about how you found Ana Caribe + Asia.',
+      eyebrow: 'Ana Caribe + Asia',
+      h1: 'How did you hear about us?',
+      intro: 'Three questions, under a minute. It helps us know where to share what we do.',
+      anon: 'It’s anonymous: we don’t ask for your name or contact details.',
+      q1: 'How did you find out about Ana?',
+      other: 'Which one?',
+      q2: 'Your age',
+      q3: 'Gender',
+      send: 'Send answer',
+      sending: 'Sending…',
+      thanksTitle: 'Thank you!',
+      thanksText: 'Your answer helps us a lot. We hope to see you soon at Ana.',
+      back: 'See experiences and events',
+      error: 'We couldn’t send your answer. Check your connection and try again.',
+      required: 'Please choose an option for each question.',
+    };
+
+// [valor guardado (español), etiqueta ES, etiqueta EN]
+const ORIGENES: [string, string, string][] = [
+  ['Instagram', 'Instagram', 'Instagram'],
+  ['TikTok', 'TikTok', 'TikTok'],
+  ['Google o Google Maps', 'Google o Google Maps', 'Google or Google Maps'],
+  ['Recomendación de un amigo o familiar', 'Me lo recomendó un amigo o familiar', 'A friend or family member'],
+  ['Hotel o concierge', 'Mi hotel o un concierge', 'My hotel or a concierge'],
+  ['Pasé por el frente', 'Pasé por el frente', 'I walked by'],
+  ['Evento anterior en Ana', 'Estuve en un evento en Ana', 'I attended an event at Ana'],
+  ['Wedding o event planner', 'Un wedding o event planner', 'A wedding or event planner'],
+  ['Otro', 'Otro', 'Other'],
+];
+const EDADES = ['18–24', '25–34', '35–44', '45–54', '55+'];
+const SEXOS: [string, string, string][] = [
+  ['Mujer', 'Mujer', 'Woman'],
+  ['Hombre', 'Hombre', 'Man'],
+  ['Otro', 'Otro', 'Other'],
+  ['Prefiero no decir', 'Prefiero no decir', 'Prefer not to say'],
+];
+const L = (o: [string, string, string]) => (es ? o[1] : o[2]);
+---
+<Base lang={lang} title={T.title} description={T.desc} alternates={{ es: '/es/encuesta/', en: '/en/survey/' }} noindex bodyClass="is-survey" contactWa>
+  <section class="sv">
+    <div class="sv-card">
+      <p class="sv-eyebrow">{T.eyebrow}</p>
+      <h1 class="sv-h1">{T.h1}</h1>
+
+      <form
+        id="sv-form"
+        name="como-nos-conociste"
+        method="POST"
+        action={`${path}?gracias=1`}
+        data-netlify="true"
+        netlify-honeypot="sitio-web"
+        novalidate
+      >
+        <input type="hidden" name="form-name" value="como-nos-conociste" />
+        <input type="hidden" name="idioma" value={lang} />
+        <p class="sv-hp" aria-hidden="true"><label>No llenar: <input name="sitio-web" tabindex="-1" autocomplete="off" /></label></p>
+
+        <p class="sv-intro">{T.intro}</p>
+
+        <fieldset>
+          <legend>{T.q1}</legend>
+          <div class="sv-opts">
+            {ORIGENES.map((o, i) => (
+              <label class="sv-opt"><input type="radio" name="origen" value={o[0]} required={i === 0} /><span>{L(o)}</span></label>
+            ))}
+          </div>
+          <label class="sv-other" id="sv-other" hidden>
+            <span>{T.other}</span>
+            <input type="text" name="origen-otro" maxlength="80" autocomplete="off" />
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>{T.q2}</legend>
+          <div class="sv-opts sv-opts--row">
+            {EDADES.map((e, i) => (
+              <label class="sv-opt"><input type="radio" name="edad" value={e} required={i === 0} /><span>{e}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>{T.q3}</legend>
+          <div class="sv-opts sv-opts--row">
+            {SEXOS.map((o, i) => (
+              <label class="sv-opt"><input type="radio" name="sexo" value={o[0]} required={i === 0} /><span>{L(o)}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <p class="sv-msg" id="sv-msg" role="alert" hidden></p>
+        <button class="sv-send" type="submit" data-sending={T.sending}>{T.send}</button>
+        <p class="sv-anon">{T.anon}</p>
+      </form>
+
+      <div class="sv-thanks" id="sv-thanks" hidden tabindex="-1">
+        <h2>{T.thanksTitle}</h2>
+        <p>{T.thanksText}</p>
+        <a class="sv-send" href={es ? '/es/' : '/en/'}>{T.back}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline define:vars={{ errorText: T.error, requiredText: T.required }}>
+  (function () {
+    var form = document.getElementById('sv-form');
+    var thanks = document.getElementById('sv-thanks');
+    var msg = document.getElementById('sv-msg');
+    var other = document.getElementById('sv-other');
+    function showThanks() { form.hidden = true; thanks.hidden = false; thanks.focus(); }
+    if (/[?&]gracias=1/.test(location.search)) showThanks();
+    form.addEventListener('change', function (e) {
+      if (e.target.name === 'origen') {
+        other.hidden = e.target.value !== 'Otro';
+        if (other.hidden) other.querySelector('input').value = '';
+      }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      msg.hidden = true;
+      var data = new FormData(form);
+      if (!data.get('origen') || !data.get('edad') || !data.get('sexo')) {
+        msg.textContent = requiredText; msg.hidden = false; return;
+      }
+      var btn = form.querySelector('button[type=submit]');
+      var label = btn.textContent;
+      btn.disabled = true; btn.textContent = btn.dataset.sending;
+      fetch(form.getAttribute('action').split('?')[0], {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(data).toString(),
+      }).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        showThanks();
+      }).catch(function () {
+        msg.textContent = errorText; msg.hidden = false;
+        btn.disabled = false; btn.textContent = label;
+      });
+    });
+  })();
+</script>
+
+<style>
+  .sv { min-height: calc(100vh - 80px); display: grid; place-items: start center; padding: clamp(24px, 6vw, 72px) 16px clamp(48px, 8vw, 96px); background: var(--cream); }
+  .sv-card { width: 100%; max-width: 620px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: clamp(24px, 5vw, 48px); }
+  .sv-eyebrow { margin: 0 0 8px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--olive); }
+  .sv-h1 { margin: 0 0 12px; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(1.4rem, 5vw, 2rem); line-height: 1.2; }
+  .sv-intro { margin: 0 0 8px; color: var(--ink-soft); }
+  fieldset { border: 0; padding: 0; margin: 28px 0 0; }
+  legend { font-weight: 700; font-size: 1.05rem; margin-bottom: 12px; padding: 0; }
+  .sv-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+  .sv-opts--row { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .sv-opt { position: relative; display: block; cursor: pointer; }
+  .sv-opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .sv-opt span { display: flex; align-items: center; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; background: #fff; line-height: 1.3; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+  .sv-opt:hover span { border-color: var(--ink); }
+  .sv-opt input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .sv-opt input:focus-visible + span { outline: 2px solid var(--olive); outline-offset: 2px; }
+  .sv-other { display: grid; gap: 6px; margin-top: 12px; font-size: 0.95rem; }
+  .sv-other[hidden] { display: none; }
+  .sv-other input { min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
+  .sv-hp { position: absolute; left: -9999px; }
+  .sv-msg { margin: 20px 0 0; padding: 10px 14px; border-radius: 6px; background: #f7e3dc; color: #7a1d06; }
+  .sv-send { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: 28px; padding: 12px 24px; border: 0; border-radius: 6px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; font-size: 1.05rem; text-decoration: none; cursor: pointer; }
+  .sv-send:hover { background: var(--olive); }
+  .sv-send:disabled { opacity: 0.6; cursor: wait; }
+  .sv-anon { margin: 14px 0 0; font-size: 0.88rem; color: var(--muted); text-align: center; }
+  .sv-thanks { text-align: center; padding: 12px 0 0; outline: none; }
+  .sv-thanks h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; color: var(--olive); font-size: clamp(1.4rem, 5vw, 2rem); margin: 8px 0 12px; }
+  .sv-thanks p { color: var(--ink-soft); margin: 0; }
+</style>

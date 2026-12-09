@@ -33,7 +33,8 @@ const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site).href;
 const desc = description || tr(settings.seoDescription, lang);
 const waHref = whatsappUrl(settings, waText || `${tr(settings.whatsappMessage, lang)} ${UI[lang].waTopicEvents}.`);
-const og = new URL(ogImage || '/og-ana.png', site).href;
+const og = new URL(ogImage || `/og/og-eventos-${lang}.jpg`, site).href;
+const ogAlt = lang === 'es' ? 'Ana Caribe + Asia: experiencias para grupos y eventos privados en Cartagena' : 'Ana Caribe + Asia: experiences for groups and private events in Cartagena';
 ---
 <!doctype html>
 <html lang={lang}>
@@ -53,8 +54,16 @@ const og = new URL(ogImage || '/og-ana.png', site).href;
     <meta property="og:description" content={desc} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={og} />
+    <meta property="og:image:secure_url" content={og} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:locale" content={lang === 'es' ? 'es_CO' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={desc} />
+    <meta name="twitter:image" content={og} />
     <meta name="theme-color" content="#e5e7d3" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

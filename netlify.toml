@@ -7,17 +7,8 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# La raíz envía a cada visitante a su idioma.
-[[redirects]]
-  from = "/"
-  to = "/en/"
-  status = 302
-  conditions = {Language = ["en"]}
-
-[[redirects]]
-  from = "/"
-  to = "/es/"
-  status = 302
+# La raíz ("/") ya no redirige desde el servidor: sirve su propia página con la
+# vista previa para WhatsApp y redes, y esa página envía a /es/ o /en/ en el navegador.
 
 [[headers]]
   for = "/*"
@@ -30,3 +21,8 @@
   for = "/ilustraciones/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/og/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

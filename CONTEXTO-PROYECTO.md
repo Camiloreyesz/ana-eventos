@@ -140,3 +140,5 @@ Ruta típica en el panel para cambiar un precio: **Portafolios** → abrir el po
 - Dominio propio: CNAME `eventos` → `ana-eventos.netlify.app` y TXT `subdomain-owner-verification` en el Zone Editor del cPanel de anarestaurante.com (DNS en servidores dizinc/HostDime, panel server.softparking.com.co). No se tocó ningún otro registro.
 - `SITE_URL=https://eventos.anarestaurante.com` en variables de Netlify (contexto production).
 - Agregados apple-touch-icon.png y favicon.ico.
+- Vista previa para WhatsApp/redes: imágenes `web/public/og/og-eventos-es.jpg` y `og-eventos-en.jpg` (1200×630, ilustración de la mesa + logo). La raíz "/" ya no redirige desde el servidor (se quitó el 302 de netlify.toml): sirve su propia página con Open Graph y redirige en el navegador a /es/ o /en/.
+- Encuesta anónima "¿Cómo nos conociste?": `/es/encuesta/` y `/en/survey/` (noindex, fuera del sitemap). Campos: origen (+ "otro" con texto), edad por rangos y sexo; campo oculto `idioma`. Respuestas en Netlify Forms, formulario `como-nos-conociste` (Forms activado el 9 dic 2026). Valores guardados siempre en español.

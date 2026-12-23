@@ -29,7 +29,7 @@
       },
       "prices": [
         {
-          "amount": 295000,
+          "amount": 160000,
           "currency": "COP",
           "unit": "perPerson"
         }
@@ -55,20 +55,10 @@
         },
         {
           "title": {
-            "es": "Fuertes",
-            "en": "Mains"
+            "es": "Fuerte",
+            "en": "Main"
           },
           "items": [
-            {
-              "name": {
-                "es": "Pechuga y taré",
-                "en": "Chicken breast and tare"
-              },
-              "description": {
-                "es": "En láminas de champiñón, tare de cebolla caramelizada, puré de papa y coliflor.",
-                "en": "With sliced mushrooms, caramelized onion tare, potato and cauliflower purée."
-              }
-            },
             {
               "name": {
                 "es": "Salmón encocado",
@@ -79,11 +69,7 @@
                 "en": "With shrimp, coconut sauce, chilies and creamy cilantro rice."
               }
             }
-          ],
-          "note": {
-            "es": "1 opción a elegir",
-            "en": "Choose 1"
-          }
+          ]
         },
         {
           "title": {
@@ -143,7 +129,7 @@
       },
       "prices": [
         {
-          "amount": 335000,
+          "amount": 238000,
           "currency": "COP",
           "unit": "perPerson"
         }
@@ -169,20 +155,10 @@
         },
         {
           "title": {
-            "es": "Fuertes",
-            "en": "Mains"
+            "es": "Fuerte",
+            "en": "Main"
           },
           "items": [
-            {
-              "name": {
-                "es": "Róbalo",
-                "en": "Snook"
-              },
-              "description": {
-                "es": "Filete de pescado con chimichurri, arroz cremoso de champiñones y miso.",
-                "en": "Fish fillet with chimichurri, creamy mushroom and miso rice."
-              }
-            },
             {
               "name": {
                 "es": "Entraña",
@@ -193,11 +169,7 @@
                 "en": "With miso risoni, garlic and asparagus."
               }
             }
-          ],
-          "note": {
-            "es": "1 opción a elegir",
-            "en": "Choose 1"
-          }
+          ]
         },
         {
           "title": {
@@ -207,8 +179,8 @@
           "items": [
             {
               "name": {
-                "es": "Brûlée de maracuyá",
-                "en": "Passion fruit brûlée"
+                "es": "Brûlée de mandioca",
+                "en": "Cassava brûlée"
               }
             }
           ]
@@ -253,7 +225,7 @@
       },
       "prices": [
         {
-          "amount": 380000,
+          "amount": 268000,
           "currency": "COP",
           "unit": "perPerson"
         }
@@ -279,20 +251,10 @@
         },
         {
           "title": {
-            "es": "Fuertes",
-            "en": "Mains"
+            "es": "Fuerte",
+            "en": "Main"
           },
           "items": [
-            {
-              "name": {
-                "es": "Lomo al trapo",
-                "en": "Lomo al trapo (cloth-roasted beef loin)"
-              },
-              "description": {
-                "es": "Con salsa de pimientas, milhoja de papa y vegetales salteados.",
-                "en": "With pepper sauce, potato mille-feuille and sautéed vegetables."
-              }
-            },
             {
               "name": {
                 "es": "Timbal de mariscos",
@@ -303,11 +265,7 @@
                 "en": "Shrimp, squid, fish and lobster tail in a creamy coconut and yellow chili sauce."
               }
             }
-          ],
-          "note": {
-            "es": "1 opción a elegir",
-            "en": "Choose 1"
-          }
+          ]
         },
         {
           "title": {

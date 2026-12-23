@@ -29,7 +29,7 @@
       },
       "prices": [
         {
-          "amount": 390000,
+          "amount": 322000,
           "currency": "COP",
           "unit": "perCouple"
         }
@@ -43,8 +43,8 @@
           "items": [
             {
               "name": {
-                "es": "Ostra en batayaki y encocado de kimchi (2 und.)",
-                "en": "Oyster in batayaki with kimchi encocado (2 pcs)"
+                "es": "Ostra en batayaki y encocado de kimchi (3 und.)",
+                "en": "Oyster in batayaki with kimchi encocado (3 pcs)"
               },
               "description": {
                 "es": "Ostra tibia sellada en mantequilla batayaki, terminada con un encocado ligero infusionado en kimchi, limón mandarino.",
@@ -75,8 +75,8 @@
           "items": [
             {
               "name": {
-                "es": "Pasta Renacer",
-                "en": "Pasta Renacer"
+                "es": "Pasta Raíces",
+                "en": "Pasta Raíces"
               },
               "description": {
                 "es": "Pasta fresca teñida en coral (salsa roja de ají dulce, tomate y chorizo), coronada con queso costeño y langostinos en mantequilla de gochujang y un toque de limón kaffir.",
@@ -141,7 +141,7 @@
       },
       "prices": [
         {
-          "amount": 390000,
+          "amount": 348000,
           "currency": "COP",
           "unit": "perCouple"
         }

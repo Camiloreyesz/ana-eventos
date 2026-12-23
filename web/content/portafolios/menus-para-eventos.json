@@ -14,8 +14,8 @@
   "theme": "olive",
   "illustration": "eventos",
   "intro": {
-    "es": "Tres menús especiales para tu evento, con entrada, fuerte a elegir, postre y bebidas.",
-    "en": "Three special menus for your event, with starter, choice of main, dessert and drinks."
+    "es": "Tres menús especiales para tu evento, con entrada, plato fuerte, postre y bebidas.",
+    "en": "Three special menus for your event, with starter, main course, dessert and drinks."
   },
   "published": true,
   "category": "eventos",

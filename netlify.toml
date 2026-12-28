@@ -10,6 +10,14 @@
 # La raíz ("/") ya no redirige desde el servidor: sirve su propia página con la
 # vista previa para WhatsApp y redes, y esa página envía a /es/ o /en/ en el navegador.
 
+# El enlace viejo (ana-eventos.netlify.app) lleva a la dirección oficial, con la misma página.
+# No afecta las versiones de prueba (deploy-preview-...--ana-eventos.netlify.app).
+[[redirects]]
+  from = "https://ana-eventos.netlify.app/*"
+  to = "https://eventos.anarestaurante.com/:splat"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

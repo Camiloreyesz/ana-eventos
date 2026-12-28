@@ -50,7 +50,7 @@ Precios en COP. Fuente: los 8 PDF separados de Camilo (20 oct 2026), con sus aju
 | 2 | Corporativos · Almuerzo (`menu-corporativo-almuerzo`) | Corporativos | Menú 1 $120.000 · Menú 2 $150.000, por persona. Todos los días de 12:00 a 5:00 p. m. |
 | 3 | Corporativos · Cena (`menu-corporativo-cena`) | Corporativos | Menú cena $180.000 por persona. Domingos a miércoles |
 | 4 | Paquete de celebración (`paquete-de-celebracion`) | Celebraciones | Tortas: media libra $80.000 · libra $120.000 · libra y media $140.000 (incluyen torta y detalle) |
-| 5 | Eventos (`menus-para-eventos`) | Eventos y grupos | Menú 1 $295.000 · Menú 2 $335.000 · Menú 3 $380.000, por persona |
+| 5 | Eventos (`menus-para-eventos`) | Eventos y grupos | Menú 1 $170.000 · Menú 2 $240.000 · Menú 3 $270.000, por persona |
 | 6 | Menú a elegir · Grupos (`menu-a-elegir`) | Eventos y grupos | 12 canapés para elegir 6 + 3 cócteles: $335.000 por persona |
 | 7 | Omakase (`omakase`) | Experiencias de autor | Metamorfosis en **6 tiempos**: sin maridaje $220.000 · con maridaje de coctelería $280.000, por persona |
 | 8 | Celebraciones románticas (`celebraciones-romanticas`) | Celebraciones | Menú de Mar «Mares encendidos» y Menú de Tierra «Fuego y raíces»: $390.000 por pareja cada uno |
@@ -58,7 +58,7 @@ Precios en COP. Fuente: los 8 PDF separados de Camilo (20 oct 2026), con sus aju
 Ajustes confirmados por Camilo frente a los PDF:
 - **Omakase:** se quitó el tiempo repetido (el Tiempo 5 repetía el 2) y quedó en 6 tiempos. La frase "Blanco sobre blanco" pasó al Tiempo 4. El valor es por persona.
 - **Cena:** lleva un solo softdrink (el PDF lo repetía).
-- **Eventos:** Menú 1, postre pie de coco con helado. Menú 2, entraña y "Brûlée de maracuyá". Menú 3, postre Oblea Ana.
+- **Eventos:** Menú 1, postre pie de coco con helado. Menú 2, entraña y torta de mandioca. Los tres llevan dos fuertes para elegir uno y no incluyen cóctel de bienvenida (dic 2026). Menú 3, postre Oblea Ana.
 - **Románticas:** se escribe "togarashi" (no "toharashi"). Las entradas de los dos menús dicen "Elegir una opción para compartir".
 - **Almuerzo 2:** "Pesca blanca" es correcto.
 - **Ortografía corregida:** croissant, ganache, almendras.

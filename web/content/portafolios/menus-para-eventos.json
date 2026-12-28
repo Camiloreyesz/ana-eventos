@@ -14,8 +14,8 @@
   "theme": "olive",
   "illustration": "eventos",
   "intro": {
-    "es": "Tres menús especiales para tu evento, con entrada, plato fuerte, postre y bebidas.",
-    "en": "Three special menus for your event, with starter, main course, dessert and drinks."
+    "es": "Tres menús especiales para tu evento, con entrada, fuerte a elegir, postre y bebidas.",
+    "en": "Three special menus for your event, with starter, choice of main, dessert and drinks."
   },
   "published": true,
   "category": "eventos",
@@ -29,7 +29,7 @@
       },
       "prices": [
         {
-          "amount": 161000,
+          "amount": 170000,
           "currency": "COP",
           "unit": "perPerson"
         }
@@ -55,8 +55,8 @@
         },
         {
           "title": {
-            "es": "Fuerte",
-            "en": "Main"
+            "es": "Fuertes",
+            "en": "Mains"
           },
           "items": [
             {
@@ -68,8 +68,22 @@
                 "es": "Con camarón, salsa de coco, chiles y arroz cremoso de cilantro.",
                 "en": "With shrimp, coconut sauce, chilies and creamy cilantro rice."
               }
+            },
+            {
+              "name": {
+                "es": "Pechuga y taré",
+                "en": "Chicken breast and tare"
+              },
+              "description": {
+                "es": "En láminas de champiñón, taré de cebolla caramelizada, puré de papa y coliflor.",
+                "en": "With sliced mushrooms, caramelized onion tare, potato and cauliflower purée."
+              }
             }
-          ]
+          ],
+          "note": {
+            "es": "1 opción a elegir",
+            "en": "Choose 1"
+          }
         },
         {
           "title": {
@@ -95,12 +109,6 @@
             "en": "Drinks"
           },
           "items": [
-            {
-              "name": {
-                "es": "1 cóctel de bienvenida",
-                "en": "1 welcome cocktail"
-              }
-            },
             {
               "name": {
                 "es": "1 botella de agua",
@@ -129,7 +137,7 @@
       },
       "prices": [
         {
-          "amount": 238000,
+          "amount": 240000,
           "currency": "COP",
           "unit": "perPerson"
         }
@@ -155,8 +163,8 @@
         },
         {
           "title": {
-            "es": "Fuerte",
-            "en": "Main"
+            "es": "Fuertes",
+            "en": "Mains"
           },
           "items": [
             {
@@ -168,8 +176,22 @@
                 "es": "Con risoni de miso, ajo y espárragos.",
                 "en": "With miso risoni, garlic and asparagus."
               }
+            },
+            {
+              "name": {
+                "es": "Róbalo",
+                "en": "Snook"
+              },
+              "description": {
+                "es": "Filete de pescado con chimichurri, arroz cremoso de champiñones y miso.",
+                "en": "Fish fillet with chimichurri, creamy mushroom and miso rice."
+              }
             }
-          ]
+          ],
+          "note": {
+            "es": "1 opción a elegir",
+            "en": "Choose 1"
+          }
         },
         {
           "title": {
@@ -179,8 +201,8 @@
           "items": [
             {
               "name": {
-                "es": "Brûlée de mandioca",
-                "en": "Cassava brûlée"
+                "es": "Torta de mandioca",
+                "en": "Cassava cake"
               }
             }
           ]
@@ -191,12 +213,6 @@
             "en": "Drinks"
           },
           "items": [
-            {
-              "name": {
-                "es": "1 cóctel de bienvenida",
-                "en": "1 welcome cocktail"
-              }
-            },
             {
               "name": {
                 "es": "1 botella de agua",
@@ -225,7 +241,7 @@
       },
       "prices": [
         {
-          "amount": 268000,
+          "amount": 270000,
           "currency": "COP",
           "unit": "perPerson"
         }
@@ -251,8 +267,8 @@
         },
         {
           "title": {
-            "es": "Fuerte",
-            "en": "Main"
+            "es": "Fuertes",
+            "en": "Mains"
           },
           "items": [
             {
@@ -264,8 +280,22 @@
                 "es": "Camarón, calamar, pescado y cola de langosta en salsa cremosa de coco y ají amarillo.",
                 "en": "Shrimp, squid, fish and lobster tail in a creamy coconut and yellow chili sauce."
               }
+            },
+            {
+              "name": {
+                "es": "Lomo en salsa de pimienta",
+                "en": "Beef loin in pepper sauce"
+              },
+              "description": {
+                "es": "Con salsa de pimientas y puré de papa.",
+                "en": "With pepper sauce and potato purée."
+              }
             }
-          ]
+          ],
+          "note": {
+            "es": "1 opción a elegir",
+            "en": "Choose 1"
+          }
         },
         {
           "title": {
@@ -291,12 +321,6 @@
             "en": "Drinks"
           },
           "items": [
-            {
-              "name": {
-                "es": "1 cóctel de bienvenida",
-                "en": "1 welcome cocktail"
-              }
-            },
             {
               "name": {
                 "es": "1 botella de agua",

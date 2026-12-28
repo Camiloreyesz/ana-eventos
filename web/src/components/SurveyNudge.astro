@@ -24,8 +24,8 @@ const CORTO: Record<string, [string, string]> = {
 };
 const C = (o: Opcion) => (CORTO[o[0]] ? CORTO[o[0]][es ? 0 : 1] : L(o));
 const T = es
-  ? { kicker: 'Anónimo · 3 toques', q1: '¿Cómo supiste de Ana?', q2: '¿Tu edad?', q3: '¿Sexo?', close: 'Ahora no', thanks: '¡Gracias! Nos ayudas mucho.' }
-  : { kicker: 'Anonymous · 3 taps', q1: 'How did you hear about Ana?', q2: 'Your age?', q3: 'Gender?', close: 'Not now', thanks: 'Thank you! That helps a lot.' };
+  ? { kicker: 'Anónimo · 3 toques', q1: '¿Cómo supiste de Ana?', q2: '¿Tu edad?', q3: '¿Sexo?', close: 'Ahora no', thanks: '¡Gracias! Nos ayudas mucho.', error: 'No pudimos enviar tu respuesta.', retry: 'Reintentar' }
+  : { kicker: 'Anonymous · 3 taps', q1: 'How did you hear about Ana?', q2: 'Your age?', q3: 'Gender?', close: 'Not now', thanks: 'Thank you! That helps a lot.', error: 'We couldn’t send your answer.', retry: 'Try again' };
 const steps: { name: string; q: string; opts: [string, string][] }[] = [
   { name: 'origen', q: T.q1, opts: ORIGENES.map((o) => [o[0], C(o)]) },
   { name: 'edad', q: T.q2, opts: EDADES.map((e) => [e, e]) },
@@ -49,6 +49,10 @@ const steps: { name: string; q: string; opts: [string, string][] }[] = [
       </div>
     ))}
     <p class="nudge-thanks" hidden tabindex="-1">{T.thanks}</p>
+    <div class="nudge-error" role="alert" hidden>
+      <p class="nudge-q">{T.error}</p>
+      <button type="button" class="nudge-opt" data-retry>{T.retry}</button>
+    </div>
   </aside>
 )}
 
@@ -90,7 +94,7 @@ const steps: { name: string; q: string; opts: [string, string][] }[] = [
       setTimeout(function () { box.hidden = true; }, 250);
     }
     box.querySelectorAll('[data-close]').forEach(function (b) {
-      b.addEventListener('click', function () { v.estado = 'cerrada'; v.t = Date.now(); save(); hide(); });
+      b.addEventListener('click', function () { if (v.estado !== 'respondida') { v.estado = 'cerrada'; v.t = Date.now(); save(); } hide(); });
     });
 
     var answers = {}, step = 0;
@@ -98,7 +102,7 @@ const steps: { name: string; q: string; opts: [string, string][] }[] = [
     var counter = box.querySelector('.nudge-step');
     box.addEventListener('click', function (e) {
       var b = e.target.closest('.nudge-opt');
-      if (!b) return;
+      if (!b || b.dataset.name in answers) return; // un doble toque no salta preguntas
       answers[b.dataset.name] = b.dataset.value;
       b.classList.add('is-on');
       setTimeout(function () {
@@ -113,6 +117,7 @@ const steps: { name: string; q: string; opts: [string, string][] }[] = [
       }, 180);
     });
 
+    box.querySelector('[data-retry]').addEventListener('click', send);
     function send() {
       var body = new URLSearchParams({
         origen: answers.origen || '',
@@ -122,12 +127,16 @@ const steps: { name: string; q: string; opts: [string, string][] }[] = [
       });
       counter.hidden = true;
       var thanks = box.querySelector('.nudge-thanks');
-      thanks.hidden = false;
-      v.estado = 'respondida'; v.t = Date.now(); save();
+      var error = box.querySelector('.nudge-error');
+      error.hidden = true;
       fetch(box.dataset.url, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
-        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); })
-        .catch(function () { v.estado = undefined; save(); });
-      setTimeout(hide, 2600);
+        .then(function (r) {
+          if (!r.ok) throw new Error(String(r.status));
+          v.estado = 'respondida'; v.t = Date.now(); save();
+          thanks.hidden = false;
+          setTimeout(hide, 2600);
+        })
+        .catch(function () { error.hidden = false; }); // solo agradece si la respuesta llegó
     }
   })();
 </script>

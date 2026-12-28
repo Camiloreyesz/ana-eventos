@@ -15,6 +15,12 @@ const CLAVE_SHA256 = 'f584f61abf4a983f06961137e96a08da0408552f4f21e682551a8467ca
 const DESDE = ['tarjeta', 'pagina'];
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
 
+// Netlify devuelve el "+" de los nombres como espacio ("55+" llega como "55 "): se recupera el valor original.
+const VALORES = new Map(
+  [...ORIGENES.map((o) => o[0]), ...EDADES, ...SEXOS.map((o) => o[0]), ...DESDE].map((v) => [v.replaceAll('+', ' '), v]),
+);
+const original = (v: string) => VALORES.get(v.replaceAll('+', ' ')) ?? v;
+
 // Las versiones de prueba usan su propio almacén para no mezclar datos con los reales.
 const almacen = (context: Context) =>
   context.deploy?.context === 'production'
@@ -69,7 +75,7 @@ async function totales(req: Request, context: Context) {
   for (const { key } of blobs) {
     const [dia, combo] = key.split('/');
     if (dia < ini || dia > fin) continue;
-    const [origen, edad, sexo, via] = combo.split('|');
+    const [origen, edad, sexo, via] = combo.split('|').map(original);
     r.total++;
     mas(r.por_dia, dia); mas(r.origen, origen); mas(r.edad, edad); mas(r.sexo, sexo); mas(r.via, via);
     mas(r.combinaciones, [sexo, edad, origen].join(', '));

@@ -1,17 +1,13 @@
 ---
 // Encuesta anónima "¿Cómo nos conociste?" (una sola vista).
-// Las respuestas llegan a Netlify Forms (formulario "como-nos-conociste").
-// Las opciones viven en lib/encuesta.ts (las comparte con la tarjeta flotante).
-// "visitante" es un código al azar guardado en el navegador (no es la IP ni un dato
-// personal): sirve para no contar dos veces a quien responde dos veces y para saber
-// si la persona volvió otro día ("visitas" = días distintos que ha entrado).
+// Las respuestas llegan a /api/encuesta, que guarda solo opciones para sumar: ni IP, ni
+// código de visitante, ni texto libre. Las opciones viven en lib/encuesta.ts.
 import Base from '../layouts/Base.astro';
 import { type Lang } from '../lib/i18n';
-import { ORIGENES, EDADES, SEXOS, type Opcion } from '../lib/encuesta';
+import { ORIGENES, EDADES, SEXOS, ENCUESTA_URL, type Opcion } from '../lib/encuesta';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === 'es';
-const path = es ? '/es/encuesta/' : '/en/survey/';
 
 const T = es
   ? {
@@ -22,7 +18,6 @@ const T = es
       intro: 'Son tres preguntas y toma menos de un minuto. Nos ayuda a saber dónde contar lo que hacemos.',
       anon: 'Es anónima: no pedimos tu nombre ni tus datos de contacto.',
       q1: '¿Cómo supiste de Ana?',
-      other: '¿Cuál?',
       q2: 'Tu edad',
       q3: 'Sexo',
       send: 'Enviar respuesta',
@@ -41,7 +36,6 @@ const T = es
       intro: 'Three questions, under a minute. It helps us know where to share what we do.',
       anon: 'It’s anonymous: we don’t ask for your name or contact details.',
       q1: 'How did you find out about Ana?',
-      other: 'Which one?',
       q2: 'Your age',
       q3: 'Gender',
       send: 'Send answer',
@@ -63,18 +57,12 @@ const L = (o: Opcion) => (es ? o[1] : o[2]);
 
       <form
         id="sv-form"
-        name="como-nos-conociste"
         method="POST"
-        action={`${path}?gracias=1`}
-        data-netlify="true"
-        netlify-honeypot="sitio-web"
+        action={ENCUESTA_URL}
         novalidate
       >
-        <input type="hidden" name="form-name" value="como-nos-conociste" />
         <input type="hidden" name="idioma" value={lang} />
-        <input type="hidden" name="visitante" value="" />
-        <input type="hidden" name="visitas" value="" />
-        <input type="hidden" name="desde" value="pagina-encuesta" />
+        <input type="hidden" name="desde" value="pagina" />
         <p class="sv-hp" aria-hidden="true"><label>No llenar: <input name="sitio-web" tabindex="-1" autocomplete="off" /></label></p>
 
         <p class="sv-intro">{T.intro}</p>
@@ -86,10 +74,6 @@ const L = (o: Opcion) => (es ? o[1] : o[2]);
               <label class="sv-opt"><input type="radio" name="origen" value={o[0]} required={i === 0} /><span>{L(o)}</span></label>
             ))}
           </div>
-          <label class="sv-other" id="sv-other" hidden>
-            <span>{T.other}</span>
-            <input type="text" name="origen-otro" maxlength="80" autocomplete="off" />
-          </label>
         </fieldset>
 
         <fieldset>
@@ -129,21 +113,14 @@ const L = (o: Opcion) => (es ? o[1] : o[2]);
     var form = document.getElementById('sv-form');
     var thanks = document.getElementById('sv-thanks');
     var msg = document.getElementById('sv-msg');
-    var other = document.getElementById('sv-other');
     function store() { try { return JSON.parse(localStorage.getItem('ana.v') || 'null'); } catch (e) { return null; } }
     function showThanks() {
       form.hidden = true; thanks.hidden = false; thanks.focus();
       try { var v = store() || {}; v.estado = 'respondida'; v.t = Date.now(); localStorage.setItem('ana.v', JSON.stringify(v)); } catch (e) {}
     }
     var v0 = store();
-    if (v0 && v0.id) { form.elements['visitante'].value = v0.id; form.elements['visitas'].value = String((v0.dias || []).length || 1); }
-    if (/[?&]gracias=1/.test(location.search)) showThanks();
-    form.addEventListener('change', function (e) {
-      if (e.target.name === 'origen') {
-        other.hidden = e.target.value !== 'Otro';
-        if (other.hidden) other.querySelector('input').value = '';
-      }
-    });
+    // Quien ya respondió en este dispositivo ve el agradecimiento: así no se cuenta dos veces.
+    if (/[?&]gracias=1/.test(location.search) || (v0 && v0.estado === 'respondida')) showThanks();
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       msg.hidden = true;
@@ -154,7 +131,7 @@ const L = (o: Opcion) => (es ? o[1] : o[2]);
       var btn = form.querySelector('button[type=submit]');
       var label = btn.textContent;
       btn.disabled = true; btn.textContent = btn.dataset.sending;
-      fetch(form.getAttribute('action').split('?')[0], {
+      fetch(form.getAttribute('action'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(data).toString(),
@@ -185,9 +162,6 @@ const L = (o: Opcion) => (es ? o[1] : o[2]);
   .sv-opt:hover span { border-color: var(--ink); }
   .sv-opt input:checked + span { background: var(--ink); border-color: var(--ink); color: var(--paper); }
   .sv-opt input:focus-visible + span { outline: 2px solid var(--olive); outline-offset: 2px; }
-  .sv-other { display: grid; gap: 6px; margin-top: 12px; font-size: 0.95rem; }
-  .sv-other[hidden] { display: none; }
-  .sv-other input { min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: #fff; }
   .sv-hp { position: absolute; left: -9999px; }
   .sv-msg { margin: 20px 0 0; padding: 10px 14px; border-radius: 6px; background: #f7e3dc; color: #7a1d06; }
   .sv-send { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin-top: 28px; padding: 12px 24px; border: 0; border-radius: 6px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; font-size: 1.05rem; text-decoration: none; cursor: pointer; }

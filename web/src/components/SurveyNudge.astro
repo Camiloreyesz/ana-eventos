@@ -1,0 +1,176 @@
+---
+// Tarjeta flotante y discreta con la encuesta anónima "¿Cómo nos conociste?".
+// - No bloquea la página ni roba el foco: se puede ignorar o cerrar.
+// - Solo aparece cuando la persona ya mostró interés: en su 2.ª página de la visita,
+//   tras 35 s en la primera, o al bajar hasta el 70 % de la página.
+// - Una pregunta a la vez, un toque por respuesta; al tercer toque se envía sola.
+// - Se cierra con la ×. Sale una vez por dispositivo: si responde, no vuelve; si la cierra, no vuelve en 30 días.
+// - "visitante" es un código al azar guardado en este navegador (no la IP, ni un dato
+//   personal). Con él no contamos dos veces a la misma persona y sabemos si volvió
+//   ("visitas" = días distintos que ha entrado desde este dispositivo).
+// Las respuestas llegan al mismo formulario de Netlify que la página /es/encuesta/.
+import { type Lang } from '../lib/i18n';
+import { ORIGENES, EDADES, SEXOS, FORM_NAME, type Opcion } from '../lib/encuesta';
+interface Props { lang: Lang; show?: boolean }
+const { lang, show = true } = Astro.props;
+const es = lang === 'es';
+const L = (o: Opcion) => (es ? o[1] : o[2]);
+// Etiquetas cortas para que la tarjeta ocupe poco en el celular (el valor guardado no cambia).
+const CORTO: Record<string, [string, string]> = {
+  'Google o Google Maps': ['Google', 'Google'],
+  'Recomendación de un amigo o familiar': ['Un amigo o familiar', 'Friend or family'],
+  'Hotel o concierge': ['Mi hotel', 'My hotel'],
+  'Pasé por el frente': ['Pasé por el frente', 'Walked by'],
+  'Evento anterior en Ana': ['Un evento en Ana', 'An event at Ana'],
+  'Wedding o event planner': ['Un planner', 'A planner'],
+};
+const C = (o: Opcion) => (CORTO[o[0]] ? CORTO[o[0]][es ? 0 : 1] : L(o));
+const T = es
+  ? { kicker: 'Anónimo · 3 toques', q1: '¿Cómo supiste de Ana?', q2: '¿Tu edad?', q3: '¿Sexo?', close: 'Ahora no', thanks: '¡Gracias! Nos ayudas mucho.' }
+  : { kicker: 'Anonymous · 3 taps', q1: 'How did you hear about Ana?', q2: 'Your age?', q3: 'Gender?', close: 'Not now', thanks: 'Thank you! That helps a lot.' };
+const steps: { name: string; q: string; opts: [string, string][] }[] = [
+  { name: 'origen', q: T.q1, opts: ORIGENES.map((o) => [o[0], C(o)]) },
+  { name: 'edad', q: T.q2, opts: EDADES.map((e) => [e, e]) },
+  { name: 'sexo', q: T.q3, opts: SEXOS.map((o) => [o[0], L(o)]) },
+];
+---
+{show && (
+  <aside class="nudge" id="ana-nudge" role="dialog" aria-labelledby="nudge-q" hidden data-lang={lang} data-form={FORM_NAME}>
+    <div class="nudge-top">
+      <p class="nudge-kicker">{T.kicker} <span class="nudge-step" aria-hidden="true">1/3</span></p>
+      <button type="button" class="nudge-x" data-close aria-label={T.close} title={T.close}>×</button>
+    </div>
+    {steps.map((s, i) => (
+      <div class="nudge-panel" data-step={i} hidden={i !== 0}>
+        <p class="nudge-q" id={i === 0 ? 'nudge-q' : undefined}>{s.q}</p>
+        <div class={`nudge-opts${s.opts.length > 5 ? ' nudge-opts--wrap' : ''}`}>
+          {s.opts.map(([value, label]) => (
+            <button type="button" class="nudge-opt" data-name={s.name} data-value={value}>{label}</button>
+          ))}
+        </div>
+      </div>
+    ))}
+    <p class="nudge-thanks" hidden tabindex="-1">{T.thanks}</p>
+  </aside>
+)}
+
+<script is:inline define:vars={{ show }}>
+  (function () {
+    var KEY = 'ana.v', DAY = 864e5;
+    var v;
+    try { v = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return; }
+    if (!v || !v.id) {
+      var id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2));
+      v = { id: id, dias: [] };
+    }
+    // Días distintos (hora de Bogotá) en que este dispositivo ha entrado; máximo 60.
+    var hoy = new Date(Date.now() - 5 * 36e5).toISOString().slice(0, 10);
+    if (v.dias.indexOf(hoy) === -1) { v.dias.push(hoy); v.dias = v.dias.slice(-60); }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+    save();
+
+    var box = document.getElementById('ana-nudge');
+    if (!show || !box) return;
+    if (v.estado === 'respondida') return;
+    if (v.estado === 'cerrada' && Date.now() - (v.t || 0) < 30 * DAY) return;
+
+    var pv = 1;
+    try { pv = Number(sessionStorage.getItem('ana.pv') || 0) + 1; sessionStorage.setItem('ana.pv', String(pv)); } catch (e) {}
+
+    var shown = false, start = Date.now();
+    function open() {
+      if (shown) return; shown = true;
+      box.hidden = false;
+      requestAnimationFrame(function () { box.classList.add('is-in'); });
+      window.removeEventListener('scroll', onScroll);
+    }
+    function onScroll() {
+      var h = document.documentElement;
+      var p = (h.scrollTop + window.innerHeight) / h.scrollHeight;
+      if (p >= 0.7 && Date.now() - start > 12000) open();
+    }
+    setTimeout(open, pv >= 2 ? 6000 : 35000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    function hide() {
+      box.classList.remove('is-in');
+      setTimeout(function () { box.hidden = true; }, 250);
+    }
+    box.querySelectorAll('[data-close]').forEach(function (b) {
+      b.addEventListener('click', function () { v.estado = 'cerrada'; v.t = Date.now(); save(); hide(); });
+    });
+
+    var answers = {}, step = 0;
+    var panels = box.querySelectorAll('.nudge-panel');
+    var counter = box.querySelector('.nudge-step');
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('.nudge-opt');
+      if (!b) return;
+      answers[b.dataset.name] = b.dataset.value;
+      b.classList.add('is-on');
+      setTimeout(function () {
+        panels[step].hidden = true;
+        step++;
+        if (step < panels.length) {
+          panels[step].hidden = false;
+          counter.textContent = (step + 1) + '/3';
+        } else {
+          send();
+        }
+      }, 180);
+    });
+
+    function send() {
+      var body = new URLSearchParams({
+        'form-name': box.dataset.form,
+        idioma: box.dataset.lang,
+        origen: answers.origen || '',
+        edad: answers.edad || '',
+        sexo: answers.sexo || '',
+        visitante: v.id,
+        visitas: String(v.dias.length),
+        desde: 'tarjeta:' + location.pathname,
+      });
+      counter.hidden = true;
+      var thanks = box.querySelector('.nudge-thanks');
+      thanks.hidden = false;
+      v.estado = 'respondida'; v.t = Date.now(); save();
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); })
+        .catch(function () { v.estado = undefined; save(); });
+      setTimeout(hide, 2600);
+    }
+  })();
+</script>
+
+<style>
+  .nudge {
+    position: fixed; z-index: 40; right: 20px; bottom: 20px; width: min(360px, calc(100vw - 32px));
+    background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(42, 50, 26, 0.18); padding: 14px 16px 16px;
+    opacity: 0; transform: translateY(12px); transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .nudge[hidden] { display: none; }
+  .nudge.is-in { opacity: 1; transform: none; }
+  @media (max-width: 640px) {
+    /* En móvil queda encima del botón de WhatsApp, sin taparlo */
+    .nudge { left: 12px; right: 12px; width: auto; bottom: calc(82px + env(safe-area-inset-bottom)); padding: 12px 14px 14px; }
+    }
+  @media (prefers-reduced-motion: reduce) { .nudge { transition: none; } }
+  .nudge-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .nudge-kicker { margin: 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--olive); }
+  .nudge-step { margin-left: 6px; color: var(--muted); letter-spacing: 0.05em; }
+  .nudge-x { border: 0; background: none; font-size: 1.5rem; line-height: 1; color: var(--muted); cursor: pointer; width: 36px; height: 36px; margin: -6px -8px -6px 0; border-radius: 50%; }
+  .nudge-x:hover { color: var(--ink); background: var(--cream-soft); }
+  .nudge-q { margin: 6px 0 10px; font-weight: 700; font-size: 1.05rem; line-height: 1.3; }
+  .nudge-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .nudge-opt {
+    font: inherit; font-size: 0.9rem; line-height: 1.2; padding: 8px 12px; min-height: 38px;
+    border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .nudge-opt:hover { border-color: var(--ink); }
+  .nudge-opt:focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+  .nudge-opt.is-on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .nudge-thanks { margin: 8px 0 6px; font-weight: 600; color: var(--olive); outline: none; }
+</style>

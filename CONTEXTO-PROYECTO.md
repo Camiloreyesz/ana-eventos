@@ -58,7 +58,7 @@ Precios en COP. Fuente: los 8 PDF separados de Camilo (20 oct 2026), con sus aju
 Ajustes confirmados por Camilo frente a los PDF:
 - **Omakase:** se quitó el tiempo repetido (el Tiempo 5 repetía el 2) y quedó en 6 tiempos. La frase "Blanco sobre blanco" pasó al Tiempo 4. El valor es por persona.
 - **Cena:** lleva un solo softdrink (el PDF lo repetía).
-- **Eventos:** Menú 1, postre pie de coco con helado. Menú 2, entraña y torta de mandioca con helado de vainilla artesanal. Los tres llevan dos fuertes para elegir uno y no incluyen cóctel de bienvenida (dic 2026). Menú 3, postre Oblea Ana.
+- **Eventos:** Menú 1, postre pie de coco con helado de vainilla artesanal. Menú 2, entraña y torta de mandioca con helado de vainilla artesanal. Los tres llevan dos fuertes para elegir uno y no incluyen cóctel de bienvenida (dic 2026). Menú 3, postre Oblea Ana.
 - **Románticas:** se escribe "togarashi" (no "toharashi"). Las entradas de los dos menús dicen "Elegir una opción para compartir".
 - **Almuerzo 2:** "Pesca blanca" es correcto.
 - **Ortografía corregida:** croissant, ganache, almendras.

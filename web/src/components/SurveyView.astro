@@ -1,10 +1,13 @@
 ---
 // Encuesta anónima "¿Cómo nos conociste?" (una sola vista).
 // Las respuestas llegan a Netlify Forms (formulario "como-nos-conociste").
-// Los valores se guardan siempre en español para que las respuestas de ambos
-// idiomas se puedan sumar; solo cambian las etiquetas que ve la persona.
+// Las opciones viven en lib/encuesta.ts (las comparte con la tarjeta flotante).
+// "visitante" es un código al azar guardado en el navegador (no es la IP ni un dato
+// personal): sirve para no contar dos veces a quien responde dos veces y para saber
+// si la persona volvió otro día ("visitas" = días distintos que ha entrado).
 import Base from '../layouts/Base.astro';
 import { type Lang } from '../lib/i18n';
+import { ORIGENES, EDADES, SEXOS, type Opcion } from '../lib/encuesta';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const es = lang === 'es';
@@ -50,28 +53,9 @@ const T = es
       required: 'Please choose an option for each question.',
     };
 
-// [valor guardado (español), etiqueta ES, etiqueta EN]
-const ORIGENES: [string, string, string][] = [
-  ['Instagram', 'Instagram', 'Instagram'],
-  ['TikTok', 'TikTok', 'TikTok'],
-  ['Google o Google Maps', 'Google o Google Maps', 'Google or Google Maps'],
-  ['Recomendación de un amigo o familiar', 'Me lo recomendó un amigo o familiar', 'A friend or family member'],
-  ['Hotel o concierge', 'Mi hotel o un concierge', 'My hotel or a concierge'],
-  ['Pasé por el frente', 'Pasé por el frente', 'I walked by'],
-  ['Evento anterior en Ana', 'Estuve en un evento en Ana', 'I attended an event at Ana'],
-  ['Wedding o event planner', 'Un wedding o event planner', 'A wedding or event planner'],
-  ['Otro', 'Otro', 'Other'],
-];
-const EDADES = ['18–24', '25–34', '35–44', '45–54', '55+'];
-const SEXOS: [string, string, string][] = [
-  ['Mujer', 'Mujer', 'Woman'],
-  ['Hombre', 'Hombre', 'Man'],
-  ['Otro', 'Otro', 'Other'],
-  ['Prefiero no decir', 'Prefiero no decir', 'Prefer not to say'],
-];
-const L = (o: [string, string, string]) => (es ? o[1] : o[2]);
+const L = (o: Opcion) => (es ? o[1] : o[2]);
 ---
-<Base lang={lang} title={T.title} description={T.desc} alternates={{ es: '/es/encuesta/', en: '/en/survey/' }} noindex bodyClass="is-survey" contactWa>
+<Base lang={lang} title={T.title} description={T.desc} alternates={{ es: '/es/encuesta/', en: '/en/survey/' }} noindex bodyClass="is-survey" contactWa surveyNudge={false}>
   <section class="sv">
     <div class="sv-card">
       <p class="sv-eyebrow">{T.eyebrow}</p>
@@ -88,6 +72,9 @@ const L = (o: [string, string, string]) => (es ? o[1] : o[2]);
       >
         <input type="hidden" name="form-name" value="como-nos-conociste" />
         <input type="hidden" name="idioma" value={lang} />
+        <input type="hidden" name="visitante" value="" />
+        <input type="hidden" name="visitas" value="" />
+        <input type="hidden" name="desde" value="pagina-encuesta" />
         <p class="sv-hp" aria-hidden="true"><label>No llenar: <input name="sitio-web" tabindex="-1" autocomplete="off" /></label></p>
 
         <p class="sv-intro">{T.intro}</p>
@@ -143,7 +130,13 @@ const L = (o: [string, string, string]) => (es ? o[1] : o[2]);
     var thanks = document.getElementById('sv-thanks');
     var msg = document.getElementById('sv-msg');
     var other = document.getElementById('sv-other');
-    function showThanks() { form.hidden = true; thanks.hidden = false; thanks.focus(); }
+    function store() { try { return JSON.parse(localStorage.getItem('ana.v') || 'null'); } catch (e) { return null; } }
+    function showThanks() {
+      form.hidden = true; thanks.hidden = false; thanks.focus();
+      try { var v = store() || {}; v.estado = 'respondida'; v.t = Date.now(); localStorage.setItem('ana.v', JSON.stringify(v)); } catch (e) {}
+    }
+    var v0 = store();
+    if (v0 && v0.id) { form.elements['visitante'].value = v0.id; form.elements['visitas'].value = String((v0.dias || []).length || 1); }
     if (/[?&]gracias=1/.test(location.search)) showThanks();
     form.addEventListener('change', function (e) {
       if (e.target.name === 'origen') {

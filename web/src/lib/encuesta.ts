@@ -27,4 +27,5 @@ export const SEXOS: Opcion[] = [
   ['Prefiero no decir', 'Prefiero no decir', 'Prefer not to say'],
 ];
 
-export const FORM_NAME = 'como-nos-conociste';
+/** Función que suma las respuestas (netlify/functions/encuesta.mts). */
+export const ENCUESTA_URL = '/api/encuesta';

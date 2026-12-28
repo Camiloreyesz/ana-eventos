@@ -1,0 +1,54 @@
+{
+  "periodo": "2026-12-04 a 2026-12-10 (10 dic hasta 9:45 a. m.)",
+  "fuente": "Netlify (solo personas), datos del reporte entregado el 10 dic",
+  "personas": 13,
+  "paginas_vistas": 60,
+  "compartida_whatsapp_redes": 24,
+  "por_dia": {
+    "2026-12-04": {
+      "vistas": 3
+    },
+    "2026-12-05": {
+      "vistas": 10
+    },
+    "2026-12-06": {
+      "vistas": 0
+    },
+    "2026-12-07": {
+      "vistas": 11
+    },
+    "2026-12-08": {
+      "vistas": 3
+    },
+    "2026-12-09": {
+      "vistas": 27
+    },
+    "2026-12-10": {
+      "vistas": 6
+    }
+  },
+  "por_seccion": {
+    "portafolio:celebraciones-romanticas": {
+      "vistas": 13
+    },
+    "encuesta": {
+      "vistas": 8
+    },
+    "categoria:eventos": {
+      "vistas": 5
+    },
+    "categoria:corporativos": {
+      "vistas": 8
+    },
+    "categoria:celebraciones": {
+      "vistas": 4
+    },
+    "portafolio:omakase": {
+      "vistas": 2
+    },
+    "brunch/menu-a-elegir/cena": {
+      "vistas": 0
+    }
+  },
+  "nota": "Sin IPs ni datos personales. Sin bots."
+}

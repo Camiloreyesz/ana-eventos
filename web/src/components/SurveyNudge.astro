@@ -21,7 +21,7 @@ const CORTO: Record<string, [string, string]> = {
   'Recomendación de un amigo o familiar': ['Un amigo o familiar', 'Friend or family'],
   'Hotel o concierge': ['Mi hotel', 'My hotel'],
   'Pasé por el frente': ['Pasé por el frente', 'Walked by'],
-  'Evento anterior en Ana': ['Ya estuve en Ana', 'Been to Ana'],
+  'Evento anterior en Ana': ['Un evento en Ana', 'An event at Ana'],
   'Wedding o event planner': ['Un planner', 'A planner'],
 };
 const C = (o: Opcion) => (CORTO[o[0]] ? CORTO[o[0]][es ? 0 : 1] : L(o));
@@ -136,6 +136,7 @@ const steps: { name: string; q: string; opts: [string, string][] }[] = [
       thanks.hidden = false;
       v.estado = 'respondida'; v.t = Date.now(); save();
       fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); })
         .catch(function () { v.estado = undefined; save(); });
       setTimeout(hide, 2600);
     }
@@ -154,8 +155,6 @@ const steps: { name: string; q: string; opts: [string, string][] }[] = [
   @media (max-width: 640px) {
     /* En móvil queda encima del botón de WhatsApp, sin taparlo */
     .nudge { left: 12px; right: 12px; width: auto; bottom: calc(82px + env(safe-area-inset-bottom)); padding: 12px 14px 14px; }
-    .nudge-q { font-size: 1rem; margin: 4px 0 8px; }
-    .nudge-opt { font-size: 0.85rem; padding: 6px 11px; min-height: 34px; }
     }
   @media (prefers-reduced-motion: reduce) { .nudge { transition: none; } }
   .nudge-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

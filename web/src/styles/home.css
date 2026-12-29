@@ -185,4 +185,5 @@
   .h-night-info { order: 2; }
   .h-tasting img { order: 2; }
 }
-.is-home .foot-band .wrap { max-width: none; padding-inline: var(--px); }
+.is-home .foot-band .wrap { max-width: none; padding-inline: 20px; }
+@media (min-width: 900px) { .is-home .foot-band .wrap { padding-inline: var(--px); } }

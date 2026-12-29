@@ -151,4 +151,4 @@ Ruta típica en el panel para cambiar un precio: **Portafolios** → abrir el po
 - Páginas de portafolio: listas con líneas finas en lugar de cajas; el resumen de menús y «Otras experiencias» son listas. En Románticas la foto va aparte, sin velo ni texto encima.
 - `--radius` pasó a `0`. Los colores se unificaron después con la página de enlaces (ver sección 6). Los títulos de sección ya no llevan mayúscula en cada palabra.
 - Si una categoría tiene un solo portafolio, su ficha en la portada abre ese portafolio directo.
-- Pie de página único para toda la web (`Footer.astro`): dirección y teléfono en dos columnas con líneas finas (`ContactData.astro`), franja tejida y banda café con logo claro (`logo-ana-claro.webp`) y enlaces. En la portada los datos van en el bloque de contacto (`footerData={false}`).
+- Pie de página único para toda la web (`Footer.astro`): dirección y teléfono en dos columnas con líneas finas (`ContactData.astro`), franja tejida y banda café con logo claro (`logo-ana-claro.webp`) y enlaces (Experiencias, Instagram, TikTok, Web de Ana). En la portada los datos van en el bloque de contacto (`footerData={false}`).

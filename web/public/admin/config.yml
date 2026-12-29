@@ -1269,6 +1269,12 @@
               "hint": "Se muestra como botón «Web de Ana» en el contacto."
             },
             {
+              "label": "Política de datos (enlace completo)",
+              "name": "policyUrl",
+              "widget": "string",
+              "required": false
+            },
+            {
               "label": "Nota de precios (se muestra junto a los precios)",
               "name": "footerNote",
               "widget": "object",

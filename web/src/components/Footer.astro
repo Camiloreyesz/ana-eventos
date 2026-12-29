@@ -18,6 +18,7 @@ const year = new Date().getFullYear();
         {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener">{t.instagramLabel}<span class="sr-only"> {t.newTab}</span></a>}
         {settings.tiktokUrl && <a href={settings.tiktokUrl} target="_blank" rel="noopener">TikTok<span class="sr-only"> {t.newTab}</span></a>}
         {settings.webUrl && <a href={settings.webUrl} target="_blank" rel="noopener">{t.webLabel}<span class="sr-only"> {t.newTab}</span></a>}
+        {settings.policyUrl && <a href={settings.policyUrl} target="_blank" rel="noopener">{t.policyLabel}<span class="sr-only"> {t.newTab}</span></a>}
       </nav>
       <small>© {year} {settings.siteName}. {t.footerRights}</small>
     </div>

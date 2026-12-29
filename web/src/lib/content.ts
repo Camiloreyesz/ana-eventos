@@ -66,6 +66,7 @@ export type Settings = {
   instagramUrl?: string;
   tiktokUrl?: string;
   webUrl?: string;
+  policyUrl?: string;
   seoDescription?: Localized;
 };
 

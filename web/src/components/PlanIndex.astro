@@ -5,6 +5,9 @@ interface Props { lang: Lang; plans: Plan[] }
 const { lang, plans } = Astro.props;
 const t = UI[lang];
 const fb = (v: any) => (isFallback(v, lang) ? 'es' : undefined);
+// El subtítulo solo ayuda a comparar si cambia de un menú a otro.
+const subs = new Set(plans.map((pl) => (pl.subtitle ? tr(pl.subtitle, lang) : '')));
+const showSub = subs.size > 1;
 const rows = plans.map((pl) => {
   const prices = pl.prices.filter((x) => typeof x.amount === 'number');
   const low = prices.length ? prices.reduce((a, b) => (b.amount < a.amount ? b : a)) : null;
@@ -18,16 +21,16 @@ const rows = plans.map((pl) => {
       <li>
         <a href={`#plan-${pl._id}`}>
           <span class="pi-name" lang={fb(pl.title)}>{tr(pl.title, lang)}</span>
-          {pl.subtitle && tr(pl.subtitle, lang) && <span class="pi-sub" lang={fb(pl.subtitle)}>{tr(pl.subtitle, lang)}</span>}
+          {showSub && pl.subtitle && tr(pl.subtitle, lang) && <span class="pi-sub" lang={fb(pl.subtitle)}>{tr(pl.subtitle, lang)}</span>}
           {low && (
             <span class="pi-price">
               {many && <small>{t.fromShort} </small>}{formatPrice(low.amount)}
-              {unitLabel(low.unit, lang) && <small> · {unitLabel(low.unit, lang)}</small>}
+              {unitLabel(low.unit, lang) && <small class="u">{unitLabel(low.unit, lang)}</small>}
             </span>
           )}
+          <span class="pi-go" aria-hidden="true">↓</span>
         </a>
       </li>
     ))}
   </ul>
-  <p class="pi-hint">{t.compareHint}</p>
 </nav>

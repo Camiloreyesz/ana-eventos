@@ -3,10 +3,9 @@ import Base from '../layouts/Base.astro';
 import PlanCard from './PlanCard.astro';
 import PlanIndex from './PlanIndex.astro';
 import PriceNote from './PriceNote.astro';
-import PortfolioCard from './PortfolioCard.astro';
 import WaIcon from './WaIcon.astro';
-import { UI, tr, isFallback, homePath, portfolioPath, categoryPath, type Lang } from '../lib/i18n';
-import { getContent, plansFor, illustrationFor, visiblePortfolios, whatsappUrl, type Portfolio } from '../lib/content';
+import { UI, tr, isFallback, formatPrice, unitLabel, homePath, portfolioPath, categoryPath, type Lang } from '../lib/i18n';
+import { getContent, plansFor, illustrationFor, visiblePortfolios, lowestPrice, whatsappUrl, type Portfolio } from '../lib/content';
 interface Props { lang: Lang; portfolio: Portfolio }
 const { lang, portfolio: p } = Astro.props;
 const c = await getContent();
@@ -27,7 +26,6 @@ const related = [...others.filter((x) => x.categoryId === p.categoryId), ...othe
 const waText = `${tr(s.whatsappMessage, lang)} ${title}.`;
 const desc = tr(p.seoDescription, lang) || tr(p.intro, lang);
 const themeClass = `theme-${p.theme}`;
-const photoStyle = p.theme === 'romantic' && art?.kind === 'photo' ? `--photo: url('${art.src}')` : undefined;
 ---
 <Base lang={lang} title={`${title} | ${s.siteName}`} description={desc} alternates={alternates} noindex={retired} bodyClass={themeClass} waText={waText} contactWa>
   {retired ? (
@@ -40,7 +38,7 @@ const photoStyle = p.theme === 'romantic' && art?.kind === 'photo' ? `--photo: u
     </section>
   ) : (
     <>
-      <section class="pf-hero" style={photoStyle}>
+      <section class:list={['pf-hero', art?.kind === 'photo' && 'has-photo']}>
         <div class="wrap">
           <p class="crumbs"><a href={homePath(lang)}>{lang === 'es' ? 'Inicio' : 'Home'}</a> / <a href={`${homePath(lang)}#experiencias`}>{t.navExperiences}</a>{cat && <> / <a href={categoryPath(lang, cat._id)} lang={fb(cat.title)}>{tr(cat.title, lang)}</a></>}</p>
           <div class="pf-hero-grid">
@@ -53,17 +51,18 @@ const photoStyle = p.theme === 'romantic' && art?.kind === 'photo' ? `--photo: u
               <a class="btn" href={whatsappUrl(s, waText)} target="_blank" rel="noopener"><WaIcon />{t.quote}<span class="sr-only"> {t.newTab}</span></a>
             </div>
             {art && art.kind === 'line' && <div class="art"><img src={art.src} alt="" /></div>}
+            {art && art.kind === 'photo' && <div class="art photo"><img src={art.src} alt={lang === 'es' ? 'Brindis en una mesa de Ana, con música en vivo al fondo' : 'A toast at a table in Ana, with live music in the background'} width="1400" height="2100" /></div>}
           </div>
         </div>
       </section>
 
       <section aria-label={t.plans} style="padding-top:clamp(1rem,3vw,2rem)">
         <div class="wrap">
-          <PriceNote lang={lang} />
           {plans.length > 1 && <PlanIndex lang={lang} plans={plans} />}
           <div class:list={['plans', plans.length === 1 && 'single']}>
             {plans.map((plan) => <PlanCard lang={lang} plan={plan} portfolio={p} />)}
           </div>
+          <PriceNote lang={lang} />
         </div>
       </section>
     </>
@@ -72,9 +71,21 @@ const photoStyle = p.theme === 'romantic' && art?.kind === 'photo' ? `--photo: u
   {related.length > 0 && (
     <section class="related" aria-labelledby="rel-title" style="padding-top:0">
       <div class="wrap">
-        <hr class="rule" style="margin-bottom:clamp(2rem,5vw,3rem)" />
         <h2 class="display" id="rel-title" style="font-size:clamp(1.1rem,3vw,1.5rem);margin-bottom:1.6rem">{t.related}</h2>
-        <div class="cards">{related.map((x) => <PortfolioCard lang={lang} portfolio={x} />)}</div>
+        <ul class="rel-list">
+          {related.map((x) => {
+            const low = lowestPrice(c, x._id);
+            return (
+              <li>
+                <a href={portfolioPath(x.slug[lang] ? lang : 'es', x.slug[lang] || x.slug.es!)}>
+                  <span class="rel-name" lang={fb(x.title)}>{tr(x.title, lang)}</span>
+                  {low && <span class="rel-price">{t.fromShort} {formatPrice(low.amount)}{unitLabel(low.unit, lang) && <small>{unitLabel(low.unit, lang)}</small>}</span>}
+                  <span class="rel-go" aria-hidden="true">→</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
         <p style="margin-top:2rem"><a class="btn btn--ghost" href={`${homePath(lang)}#experiencias`}>{t.allPortfolios}</a></p>
       </div>
     </section>

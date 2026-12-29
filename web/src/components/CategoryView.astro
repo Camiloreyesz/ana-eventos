@@ -30,12 +30,12 @@ const alternates = { es: categoryPath('es', cat._id), en: categoryPath('en', cat
   </section>
   <section aria-label={t.navPortfolios} style="padding-top:clamp(1rem,3vw,2rem)">
     <div class="wrap">
-      <PriceNote lang={lang} />
       {items.length ? (
         <div class="cards">{items.map((p) => <PortfolioCard lang={lang} portfolio={p} />)}</div>
       ) : (
         <p class="lead">{t.categoryEmpty}</p>
       )}
+      <PriceNote lang={lang} />
       <p style="margin-top:2rem"><a class="btn btn--ghost" href={`${homePath(lang)}#experiencias`}>{t.allCategories}</a></p>
     </div>
   </section>

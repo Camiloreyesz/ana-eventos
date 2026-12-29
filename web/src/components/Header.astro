@@ -44,4 +44,19 @@ const links = [
   document.querySelectorAll('.menu-panel a').forEach(function (a) {
     a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.removeAttribute('open'); });
   });
+
+  // El botón flotante aparece al pasar la lista de precios (o la portada de la página) y se retira en «Otras experiencias».
+  document.addEventListener('DOMContentLoaded', function () {
+    var wa = document.querySelector('.wa-float');
+    var top = document.querySelector('.plan-index') || document.querySelector('.pf-hero');
+    var end = document.querySelector('.related');
+    if (!wa || !top) return;
+    function upd() {
+      var y = window.innerHeight - 80;
+      wa.classList.toggle('is-away', top.getBoundingClientRect().bottom > y || (!!end && end.getBoundingClientRect().top < window.innerHeight));
+    }
+    upd();
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+  });
 </script>

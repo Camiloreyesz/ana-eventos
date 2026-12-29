@@ -2,7 +2,7 @@
 import '../styles/home.css';
 import Base from '../layouts/Base.astro';
 import WaIcon from './WaIcon.astro';
-import { UI, tr, isFallback, categoryPath, type Lang } from '../lib/i18n';
+import { UI, tr, isFallback, categoryPath, portfolioPath, type Lang } from '../lib/i18n';
 import { getContent, getPortada, categoryIllustration, whatsappUrl, visiblePortfolios } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -15,6 +15,15 @@ const fb = (v: any) => (isFallback(v, lang) ? 'es' : undefined);
 // Solo se muestran las categorías publicadas que tengan al menos un portafolio visible.
 const pfs = visiblePortfolios(c);
 const cats = c.categories.filter((x) => x.published && pfs.some((p) => p.categoryId === x._id));
+
+// Si una categoría tiene un solo portafolio, la ficha abre ese portafolio sin la parada intermedia.
+const tileHref = (id: string) => {
+  const own = pfs.filter((p) => p.categoryId === id);
+  const slug = own.length === 1 ? own[0].slug[lang] : undefined;
+  return slug ? portfolioPath(lang, slug) : categoryPath(lang, id);
+};
+const corp = cats.find((x) => x._id === 'corporativos');
+const MAPS = 'https://www.google.com/maps?cid=2456168044631840564';
 
 const waGeneral = whatsappUrl(s, `${tr(s.whatsappMessage, lang)} ${t.waTopicEvents}.`);
 const waTasting = whatsappUrl(s, `${tr(s.whatsappMessage, lang)} ${t.waTopicTasting}.`);
@@ -53,7 +62,7 @@ const pageTitle = `${tr(P.hero.title, lang)} | ${s.siteName}`;
           const ill = categoryIllustration(cat);
           return (
             <li>
-              <a class="h-tile" href={categoryPath(lang, cat._id)}>
+              <a class="h-tile" href={tileHref(cat._id)}>
                 {ill && <img src={ill} alt="" width="600" height="600" loading="lazy" decoding="async" />}
                 <span class="h-tile-body">
                   <span class="h-tile-title" lang={fb(cat.title)}>{tr(cat.title, lang)}</span>
@@ -78,8 +87,8 @@ const pageTitle = `${tr(P.hero.title, lang)} | ${s.siteName}`;
         <h2 id="night-title" lang={fb(P.night.title)}>{tr(P.night.title, lang)}</h2>
       </div>
       <div class="h-night-photos">
-        <img src={P.night.photoA} alt={tr(P.night.photoAAlt, lang)} lang={fb(P.night.photoAAlt)} width="933" height="1166" loading="lazy" decoding="async" />
-        <img class="b" src={P.night.photoB} alt={tr(P.night.photoBAlt, lang)} lang={fb(P.night.photoBAlt)} width="1080" height="1350" loading="lazy" decoding="async" />
+        <img class="a" src={P.night.photoA} alt={tr(P.night.photoAAlt, lang)} lang={fb(P.night.photoAAlt)} width="933" height="1400" loading="lazy" decoding="async" />
+        <img class="b" src={P.night.photoB} alt={tr(P.night.photoBAlt, lang)} lang={fb(P.night.photoBAlt)} width="1080" height="1323" loading="lazy" decoding="async" />
       </div>
       <div class="h-night-info">
         <dl class="h-specs">
@@ -109,7 +118,9 @@ const pageTitle = `${tr(P.hero.title, lang)} | ${s.siteName}`;
 
   {P.banner.visible !== false && tr(P.banner.text, lang) && (
     <section class="h-banner" aria-label={lang === 'es' ? 'Tarifa especial' : 'Special rate'}>
-      <p lang={fb(P.banner.text)}>{tr(P.banner.text, lang)}</p>
+      {corp
+        ? <a href={categoryPath(lang, corp._id)} lang={fb(P.banner.text)}>{tr(P.banner.text, lang)}<span aria-hidden="true"> →</span></a>
+        : <p lang={fb(P.banner.text)}>{tr(P.banner.text, lang)}</p>}
     </section>
   )}
 
@@ -126,7 +137,8 @@ const pageTitle = `${tr(P.hero.title, lang)} | ${s.siteName}`;
         <div class="h-contact-info">
           <a class="h-phone" href={`tel:+${s.whatsappNumber.replace(/\D/g, '')}`} aria-label={`${t.callLabel} ${s.whatsappDisplay}`}>(+57) {s.whatsappDisplay}</a>
           <div class="place" lang={fb(P.contact.location)}>{tr(P.contact.location, lang)}</div>
-          {address && <div class="addr" lang={fb(P.contact.address)}>{address}</div>}
+          {address && <div class="addr" lang={fb(P.contact.address)}>{address.split(/(#\S+)/).map((x) => (x.startsWith('#') ? <span class="nw">{x}</span> : x))}</div>}
+          <a class="h-link h-map" href={MAPS} target="_blank" rel="noopener">{t.directions}<span class="sr-only"> {t.newTab}</span></a>
           <div class="h-contact-links">
             {s.instagramUrl && (
               <a class="h-btn h-btn--line" href={s.instagramUrl} target="_blank" rel="noopener">

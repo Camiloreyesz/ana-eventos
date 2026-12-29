@@ -18,7 +18,7 @@ const fb = (v: any) => (isFallback(v, lang) ? 'es' : undefined);
       <img src={art.src} alt="" loading="lazy" decoding="async" />
     </div>
   )}
-  {categoryLabel ? <span class="caps kicker">{categoryLabel}</span> : p.kicker && <span class="caps kicker" lang={fb(p.kicker)}>{tr(p.kicker, lang)}</span>}
+  {categoryLabel && <span class="caps kicker">{categoryLabel}</span>}
   <H class="display" lang={fb(p.title)}>{tr(p.title, lang)}</H>
   {p.intro && <p lang={fb(p.intro)}>{tr(p.intro, lang)}</p>}
   <div class="foot">

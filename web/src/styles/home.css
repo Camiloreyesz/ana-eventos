@@ -26,8 +26,7 @@
 .h-hero-text { padding: 36px 20px 48px; display: flex; flex-direction: column; gap: 20px; }
 .h-hero h1 { font-size: clamp(1.45rem, 6.9vw, 2.2rem); line-height: 1.2; text-transform: uppercase; text-wrap: balance; }
 .h-hero p { font-size: 1.0625rem; line-height: 1.55; max-width: 460px; }
-.h-hero-actions { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
-.h-hero-btn { display: none; }
+.h-hero-actions { display: flex; align-items: center; gap: 12px 32px; flex-wrap: wrap; }
 
 /* Experiencias */
 .h-exp { padding: 64px 20px 72px !important; }
@@ -65,7 +64,7 @@
 .h-tasting-text p { font-size: 1rem; line-height: 1.65; }
 
 /* Tarifa especial */
-.h-banner { background: var(--mint); color: var(--paper); text-align: center; padding: 22px 20px !important; font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.h-banner { background: var(--moss); color: var(--paper); text-align: center; padding: 22px 20px !important; font-weight: 500; line-height: 1.5; text-wrap: balance; }
 
 /* Contacto */
 .h-contact { padding: 56px 20px 28px !important; }
@@ -91,7 +90,6 @@
   .h-hero-text { padding: 0 var(--px); justify-content: center; gap: 36px; }
   .h-hero h1 { font-size: clamp(1.7rem, 3.2vw, 2.875rem); line-height: 1.16; }
   .h-hero p { font-size: 1.25rem; }
-  .h-hero-btn { display: inline-flex; }
 
   .h-exp { padding: 112px var(--px) 128px !important; }
   .h-exp-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 48px; margin-bottom: 48px; }
@@ -183,5 +181,22 @@
   .h-banner { font-size: 0.9375rem !important; }
 }
 
-/* Títulos de sección con cada palabra en mayúscula inicial (el título principal ya va en mayúsculas) */
-.h-exp h2, .h-night h2, .h-tasting h2, .h-contact h2 { text-transform: capitalize; }
+
+/* Los rótulos pequeños miden igual en todas las secciones */
+.is-home p.h-eyebrow { font-size: 0.75rem; line-height: 1.4; max-width: none; }
+
+.h-banner a { display: block; text-decoration: none; }
+.h-banner a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.h-map { align-self: flex-start; font-weight: 500; }
+.nw { white-space: nowrap; }
+.h-night-photos img.a { object-position: 50% 12%; }
+
+/* Celular: cada foto va sola y a todo el ancho, con texto entre una y otra */
+@media (max-width: 899px) {
+  .h-night .in { padding-bottom: 0; }
+  .h-night-photos { display: contents; }
+  .h-night-photos img { width: calc(100% + 40px); max-width: none; margin-inline: -20px; }
+  .h-night-photos img.b { order: 3; margin-top: 16px; }
+  .h-night-info { order: 2; }
+  .h-tasting img { order: 2; }
+}

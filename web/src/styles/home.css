@@ -1,6 +1,6 @@
 /* Portada de Ana. Móvil primero; el diseño de escritorio empieza en 900px.
    Colores y proporciones tomados de la maqueta aprobada. */
-.is-home { --px: clamp(20px, 5.6vw, 80px); --mint: #789664; --sand: #f1e9dc; --moss: #4a6339; }
+.is-home { --px: clamp(20px, 5.6vw, 80px); }
 .is-home .in { max-width: 1440px; margin-inline: auto; }
 .is-home section, .is-home footer { padding: 0; }
 .is-home h1, .is-home h2 { font-family: var(--display); font-weight: 400; letter-spacing: 0.03em; margin: 0; }
@@ -17,7 +17,7 @@
 .h-btn--line svg { width: 20px; height: 20px; }
 .h-btn--line:hover { opacity: 1; background: var(--ink); color: var(--paper); }
 .h-link { text-decoration: underline; text-underline-offset: 5px; padding: 12px 0; line-height: 1.2; }
-.h-link:hover { color: var(--moss); }
+.h-link:hover { color: var(--gold); }
 
 /* Portada */
 .h-hero { background: var(--cream); }
@@ -49,9 +49,9 @@
 .h-night-photos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 45%; }
 .h-night-photos img.b { margin-top: 32px; object-position: 60% 50%; }
 .h-night-info { display: flex; flex-direction: column; gap: 32px; }
-.h-specs { margin: 0; border-top: 1px solid rgba(42, 50, 26, 0.3); }
-.h-specs > div { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid rgba(42, 50, 26, 0.3); }
-.h-specs dt { font-size: 0.875rem; color: var(--moss); }
+.h-specs { margin: 0; border-top: 1px solid var(--line); }
+.h-specs > div { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.h-specs dt { font-size: 0.875rem; color: var(--gold); }
 .h-specs dd { margin: 0; font-weight: 500; }
 .h-night .note { font-size: 0.9375rem; line-height: 1.6; }
 
@@ -64,22 +64,16 @@
 .h-tasting-text p { font-size: 1rem; line-height: 1.65; }
 
 /* Tarifa especial */
-.h-banner { background: var(--moss); color: var(--paper); text-align: center; padding: 22px 20px !important; font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.h-banner { background: var(--gold); color: var(--paper); text-align: center; padding: 22px 20px !important; font-weight: 500; line-height: 1.5; text-wrap: balance; }
 
 /* Contacto */
-.h-contact { padding: 56px 20px 28px !important; }
+.h-contact { padding: 56px 20px !important; }
 .h-contact .in { display: flex; flex-direction: column; gap: 40px; }
 .h-contact-main { display: flex; flex-direction: column; gap: 40px; }
 .h-contact-cta { display: flex; flex-direction: column; gap: 18px; }
 .h-contact h2 { font-size: 1.5rem; line-height: 1.22; }
 .h-contact-cta p { line-height: 1.6; max-width: 440px; }
 .h-btn--xl { width: 100%; min-height: 60px; font-size: 1.0625rem; margin-top: 6px; }
-.h-contact-info { display: flex; flex-direction: column; gap: 8px; line-height: 1.6; }
-.h-phone { font-size: 1.625rem; font-weight: 300; text-decoration: none; }
-.h-contact-info .addr { color: var(--moss); }
-.h-contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
-.h-contact-base { display: flex; flex-direction: column; gap: 14px; font-size: 0.8125rem; line-height: 1.6; }
-.h-contact-base img { height: 32px; width: auto; align-self: flex-start; }
 
 @media (min-width: 900px) {
   .h-btn { font-size: 1rem; padding: 16px 32px; }
@@ -102,7 +96,7 @@
   .h-tile-arrow { display: none; }
   .h-tile-desc { display: block; font-size: 0.9375rem; line-height: 1.6; flex: 1; }
   .h-tile-go { display: inline-block; align-self: flex-start; font-size: 0.9375rem; border-bottom: 1px solid var(--ink); padding-bottom: 2px; }
-  .h-tile:hover .h-tile-go { color: var(--moss); border-color: var(--moss); }
+  
 
   .h-night .in {
     padding: 112px var(--px); grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; row-gap: 36px;
@@ -125,19 +119,13 @@
 
   .h-banner { padding: 26px var(--px) !important; font-size: 1.125rem; }
 
-  .h-contact { padding: 112px var(--px) 56px !important; }
+  .h-contact { padding: 112px var(--px) !important; }
   .h-contact .in { gap: 72px; }
   .h-contact-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(40px, 6.7vw, 96px); align-items: end; }
   .h-contact-cta { gap: 28px; }
   .h-contact h2 { font-size: clamp(1.4rem, 2.64vw, 2.375rem); line-height: 1.16; }
   .h-contact-cta p { font-size: 1.125rem; }
   .h-btn--xl { width: auto; align-self: flex-start; min-height: 64px; padding: 20px 44px; font-size: 1.125rem; margin-top: 0; gap: 14px; }
-  .h-contact-info { gap: 12px; font-size: 1.0625rem; }
-  .h-phone { display: none; }
-  .h-contact-info .place { font-size: 1.375rem; font-weight: 500; }
-  .h-contact-links { gap: 16px; }
-  .h-contact-base { flex-direction: row; justify-content: space-between; align-items: center; gap: 24px; font-size: 0.875rem; }
-  .h-contact-base img { height: 36px; }
 }
 @media (min-width: 1200px) {
   .h-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -148,7 +136,7 @@
    mayúsculas con espaciado y cursiva, para que el texto no se vea plano. */
 .h-eyebrow {
   display: flex; align-items: center; gap: 12px; margin-bottom: 14px !important;
-  font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--moss);
+  font-size: 0.75rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
 }
 .h-eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; flex: none; }
 .h-night-title { grid-area: auto; }
@@ -160,7 +148,7 @@
 .h-tile-title { font-weight: 600; }
 .h-tile-desc { color: var(--ink-soft); font-weight: 300; }
 .h-tile-go { font-size: 0.75rem !important; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
-.h-tile-arrow { color: var(--moss); }
+.h-tile-arrow { color: var(--ink); }
 
 .h-specs dt { font-size: 0.75rem !important; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; }
 .h-specs dd { font-weight: 500; font-size: 1.0625rem; }
@@ -172,8 +160,6 @@
 .h-banner { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.8125rem; }
 
 .h-contact-cta p:not(.h-eyebrow) { font-weight: 300; }
-.h-contact-info .place { font-weight: 600; }
-.h-contact-info .addr { font-size: 0.9375rem; }
 
 @media (min-width: 900px) {
   .h-night-title { grid-area: t; align-self: start; }
@@ -187,7 +173,6 @@
 
 .h-banner a { display: block; text-decoration: none; }
 .h-banner a:hover { text-decoration: underline; text-underline-offset: 5px; }
-.h-map { align-self: flex-start; font-weight: 500; }
 .nw { white-space: nowrap; }
 .h-night-photos img.a { object-position: 50% 12%; }
 
@@ -200,3 +185,4 @@
   .h-night-info { order: 2; }
   .h-tasting img { order: 2; }
 }
+.is-home .foot-band .wrap { max-width: none; padding-inline: var(--px); }

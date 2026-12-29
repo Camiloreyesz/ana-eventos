@@ -21,14 +21,14 @@ interface Props {
   bodyClass?: string;
   waText?: string;
   ogImage?: string;
-  /** La portada trae su propio bloque de contacto y pie. */
-  hideFooter?: boolean;
+  /** La portada muestra la dirección y el teléfono en su bloque de contacto, no en el pie. */
+  footerData?: boolean;
   /** El botón «Reservar» del encabezado abre WhatsApp (por defecto, baja al contacto de la portada). */
   contactWa?: boolean;
   /** Tarjeta flotante de la encuesta anónima (se apaga en la propia encuesta y en el 404). */
   surveyNudge?: boolean;
 }
-const { lang, title, description, alternates, noindex = false, bodyClass = '', waText, ogImage, hideFooter = false, contactWa = false, surveyNudge = true } = Astro.props;
+const { lang, title, description, alternates, noindex = false, bodyClass = '', waText, ogImage, footerData = true, contactWa = false, surveyNudge = true } = Astro.props;
 const { settings } = await getContent();
 const other = lang === 'es' ? 'en' : 'es';
 const altHref = alternates[other] || `/${other}/`;
@@ -67,7 +67,7 @@ const ogAlt = lang === 'es' ? 'Ana Caribe + Asia: experiencias para grupos y eve
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={desc} />
     <meta name="twitter:image" content={og} />
-    <meta name="theme-color" content="#e5e7d3" />
+    <meta name="theme-color" content="#f7f4ea" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
@@ -76,7 +76,7 @@ const ogAlt = lang === 'es' ? 'Ana Caribe + Asia: experiencias para grupos y eve
     <main id="contenido">
       <slot />
     </main>
-    {!hideFooter && <Footer lang={lang} settings={settings} waHref={waHref} />}
+    <Footer lang={lang} settings={settings} waHref={waHref} contactData={footerData} />
     <SurveyNudge lang={lang} show={surveyNudge} />
   </body>
 </html>

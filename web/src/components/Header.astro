@@ -16,7 +16,7 @@ const links = [
 <header class="site-header">
   <div class="bar">
     <a class="brand" href={home} aria-label={`Ana Caribe + Asia, ${t.homeLabel.toLowerCase()}`}>
-      <img src="/logo-ana.png" alt="Ana Caribe + Asia" width="805" height="466" />
+      <img src="/logo-ana-dorado.webp" alt="Ana Caribe + Asia" width="805" height="466" />
     </a>
     <nav class="site-nav" aria-label={t.mainNav}>
       {links.map((l) => <a class="link" href={l.href}>{l.label}</a>)}
@@ -45,15 +45,15 @@ const links = [
     a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.removeAttribute('open'); });
   });
 
-  // El botón flotante aparece al pasar la lista de precios (o la portada de la página) y se retira en «Otras experiencias».
+  // El botón flotante aparece al pasar la lista de precios (o la portada de la página) y se retira en «Otras experiencias» o en el pie.
   document.addEventListener('DOMContentLoaded', function () {
     var wa = document.querySelector('.wa-float');
-    var top = document.querySelector('.plan-index') || document.querySelector('.pf-hero');
-    var end = document.querySelector('.related');
-    if (!wa || !top) return;
+    var top = document.querySelector('.plan-index') || document.querySelector('.price-list, .plan .price') || document.querySelector('.pf-hero');
+    var end = document.querySelector('.related') || document.querySelector('.site-footer');
+    if (!wa) return;
     function upd() {
       var y = window.innerHeight - 80;
-      wa.classList.toggle('is-away', top.getBoundingClientRect().bottom > y || (!!end && end.getBoundingClientRect().top < window.innerHeight));
+      wa.classList.toggle('is-away', (!!top && top.getBoundingClientRect().bottom > y) || (!!end && end.getBoundingClientRect().top < window.innerHeight));
     }
     upd();
     window.addEventListener('scroll', upd, { passive: true });

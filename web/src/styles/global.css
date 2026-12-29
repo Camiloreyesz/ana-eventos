@@ -3,19 +3,19 @@
    - Krona One  ≈ Rexton (títulos anchos en mayúscula)
    - DM Sans    ≈ cuerpo de texto
    - Italiana   ≈ Holland Title (Celebraciones románticas)  */
+/* Paleta compartida con la página de enlaces (reservas.anarestaurante.com). */
 :root {
   color-scheme: light;
-  --cream: #e5e7d3;
-  --cream-soft: #eceedc;
-  --paper: #f3f4e8;
-  --ink: #2a321a;
-  --ink-soft: #4b5340;
-  --muted: #5e6553;
-  --olive: #4a6339;       /* oliva del PDF (#789563) oscurecido: 5,3:1 sobre la crema */
-  --olive-light: #789563;
-  --red: #b51d04;
-  --line: rgba(42, 50, 26, 0.28);
-  --accent: var(--olive);
+  --cream: #f7f4ea;
+  --cream-soft: #fffefa;
+  --paper: #fffdf6;
+  --ink: #332b1e;
+  --ink-soft: #544a3a;
+  --muted: #665b49;
+  --gold: #755f33;        /* dorado del logo: títulos y acentos */
+  --sand: #e6dcc8;
+  --line: #cfc7b2;
+  --accent: var(--gold);
   --display: 'Krona One', 'Arial Black', system-ui, sans-serif;
   --body: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --serif: 'Italiana', 'Didot', Georgia, serif;
@@ -112,7 +112,7 @@ a { color: inherit; }
 }
 
 /* ---------- Encabezado ---------- */
-.site-header { background: var(--paper); position: sticky; top: 0; z-index: 20; }
+.site-header { background: var(--cream); position: sticky; top: 0; z-index: 20; }
 .site-header .bar {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   height: 64px; padding: 0 20px; max-width: 1440px; margin: 0 auto;
@@ -120,14 +120,14 @@ a { color: inherit; }
 .brand img { height: 36px; width: auto; }
 .site-nav { display: none; gap: clamp(1.2rem, 2.8vw, 2.5rem); font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
 .site-nav a.link { text-decoration: none; padding: 0.5rem 0; white-space: nowrap; }
-.site-nav a.link:hover { color: #4a6339; }
+.site-nav a.link:hover { color: var(--gold); }
 .bar-end { display: flex; align-items: center; gap: 1rem; }
 .lang { display: inline-flex; align-items: center; font-size: 0.875rem; }
 .lang a { padding: 0.75rem 0; text-decoration: none; }
 .lang [aria-current] { font-weight: 500; border-bottom: 1px solid var(--ink); padding-bottom: 2px; margin-block: 0.75rem; padding-block: 0 2px; }
-.lang a { color: #4a6339; }
+.lang a { color: var(--gold); }
 .lang a:hover { color: var(--ink); }
-.lang .sep { margin: 0 0.4rem; color: #4a6339; }
+.lang .sep { margin: 0 0.4rem; color: var(--gold); }
 .btn--sm { display: none; }
 
 /* Menú móvil: <details> sin JavaScript */
@@ -141,8 +141,8 @@ a { color: inherit; }
 .menu[open] summary span:first-child { transform: translateY(3.75px) rotate(45deg); }
 .menu[open] summary span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 .menu-panel {
-  position: fixed; left: 0; right: 0; top: 64px; background: var(--paper); border-top: 1px solid var(--line);
-  padding: 8px 20px 24px; display: flex; flex-direction: column; box-shadow: 0 18px 30px rgba(42, 50, 26, 0.12);
+  position: fixed; left: 0; right: 0; top: 64px; background: var(--cream); border-top: 1px solid var(--line);
+  padding: 8px 20px 24px; display: flex; flex-direction: column; box-shadow: 0 18px 30px rgba(51, 43, 30, 0.12);
 }
 .menu-panel a { text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
 .menu-panel a.menu-wa {
@@ -186,7 +186,7 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
 .card .from { font-size: 0.85rem; color: var(--muted); line-height: 1.3; }
 .card .from strong { display: block; font-family: var(--display); font-weight: 400; color: var(--ink); font-size: 1rem; letter-spacing: 0.04em; }
 .card .go { font-family: var(--display); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
-.card.romantic h3 { font-family: var(--serif); text-transform: none; font-size: 1.7rem; color: var(--red); letter-spacing: 0; }
+.card.romantic h3 { font-family: var(--serif); text-transform: none; font-size: 1.7rem; color: var(--gold); letter-spacing: 0; }
 
 /* ---------- Página de portafolio ---------- */
 .pf-hero { padding-bottom: clamp(1.5rem, 4vw, 2.5rem); }
@@ -206,11 +206,11 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
 .theme-dark { --accent: var(--ink); }
 .theme-dark .lockup .display { color: var(--ink); }
 
-/* Tema romántico: rojo y serif; la foto va sola, sin velo ni texto encima */
-.theme-romantic { --accent: var(--red); }
-.theme-romantic .lockup .display { font-family: var(--serif); text-transform: none; letter-spacing: 0; color: var(--red); font-size: clamp(2.6rem, 9vw, 5.4rem); line-height: 1; }
-.theme-romantic .plan-title { font-family: var(--serif); text-transform: none; color: var(--red); letter-spacing: 0; font-size: clamp(1.9rem, 5vw, 2.6rem); }
-.theme-romantic .plan-sub { font-family: var(--serif); font-size: 1.3rem; text-transform: none; letter-spacing: 0; color: var(--red); }
+/* Tema romántico: letra serif; la foto va sola, sin velo ni texto encima */
+.theme-romantic { --accent: var(--gold); }
+.theme-romantic .lockup .display { font-family: var(--serif); text-transform: none; letter-spacing: 0; color: var(--gold); font-size: clamp(2.6rem, 9vw, 5.4rem); line-height: 1; }
+.theme-romantic .plan-title { font-family: var(--serif); text-transform: none; color: var(--gold); letter-spacing: 0; font-size: clamp(1.9rem, 5vw, 2.6rem); }
+.theme-romantic .plan-sub { font-family: var(--serif); font-size: 1.3rem; text-transform: none; letter-spacing: 0; color: var(--gold); }
 .theme-romantic .item-desc { color: #7a2a1a; }
 
 /* Planes */
@@ -244,15 +244,15 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
 .items li::before { content: '·'; position: absolute; left: -0.9rem; top: 0.15rem; font-weight: 700; }
 .item-name { font-family: var(--display); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.78rem; line-height: 1.5; }
 .item-desc { display: block; color: var(--ink-soft); font-size: 0.95rem; }
-.item-quote { display: block; color: var(--olive); font-style: italic; font-size: 0.95rem; margin-top: 0.15rem; }
-.theme-romantic .item-quote { color: var(--red); }
+.item-quote { display: block; color: var(--gold); font-style: italic; font-size: 0.95rem; margin-top: 0.15rem; }
+.theme-romantic .item-quote { color: var(--gold); }
 
 /* Relacionados */
 .related .cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 
 /* Resumen de menús (comparar precios de un vistazo) */
 .plan-index { margin: 0 0 clamp(1.4rem, 3vw, 2rem); }
-.plan-index h2 { margin: 0 0 0.8rem; color: var(--moss, #4a6339); letter-spacing: 0.16em; }
+.plan-index h2 { margin: 0 0 0.8rem; color: var(--gold); letter-spacing: 0.16em; }
 .plan-index ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
 .plan-index a {
   display: flex; flex-direction: column; gap: 2px; height: 100%; text-decoration: none; padding: 14px 18px;
@@ -273,32 +273,47 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
   font-weight: 500; font-size: 0.9375rem; padding: 12px 0; border-bottom: 1px solid var(--ink); line-height: 1.2;
 }
 .plan-quote svg { width: 18px; height: 18px; }
-.plan-quote:hover { color: var(--olive); border-color: var(--olive); }
-.theme-romantic .plan-quote:hover { color: var(--red); border-color: var(--red); }
+.plan-quote:hover { color: var(--gold); border-color: var(--gold); }
+.theme-romantic .plan-quote:hover { color: var(--gold); border-color: var(--gold); }
 
-/* Pie */
-.site-footer { border-top: 1px solid var(--line); padding: 2.5rem 0 2rem; font-size: 0.92rem; color: var(--ink-soft); }
-.site-footer .wrap { display: grid; gap: 1.4rem; }
-.foot-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.foot-top img { height: 40px; width: auto; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 1.2rem; }
-.foot-links a { text-decoration: none; }
-.foot-links a:hover { text-decoration: underline; }
-.site-footer small { color: var(--muted); }
+/* Pie: datos en dos columnas, franja tejida y banda café con los enlaces */
+.site-footer { padding: 1rem 0 0; }
+.site-footer > .wrap { padding-bottom: 3.5rem; }
+.contact-data { margin: 0; border-top: 1px solid var(--ink); line-height: 1.6; }
+.contact-data > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.contact-data dt { color: var(--gold); }
+.contact-data dd { margin: 0; }
+.contact-data dd > span { display: block; }
+.contact-data a { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+.contact-data .tel { min-height: 0; padding: 0.6rem 0; margin: -0.6rem 0; text-decoration: none; }
+.contact-data a:hover { color: var(--gold); }
+.foot-band { background: var(--ink); color: var(--cream); padding: 2.5rem 0 calc(2rem + env(safe-area-inset-bottom)); }
+.foot-band .wrap { display: grid; gap: 1.75rem; }
+.foot-band a { color: inherit; text-decoration: none; }
+.foot-band a:focus-visible { outline-color: var(--cream); }
+.foot-logo { justify-self: start; }
+.foot-logo img { display: block; height: 44px; width: auto; }
+.foot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; }
+.foot-links a { display: flex; align-items: center; min-height: 44px; }
+.foot-links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.foot-band small { font-size: 0.8125rem; color: var(--sand); }
+@media (min-width: 760px) {
+  .foot-band .wrap { grid-template-columns: 1fr auto; align-items: center; }
+  .foot-links { order: -1; display: flex; gap: 2rem; }
+}
 
 /* Mensajes del sistema */
 .system { min-height: 60vh; display: grid; place-items: center; text-align: center; }
-.system .display { font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--olive); margin-bottom: 1rem; }
+.system .display { font-size: clamp(1.4rem, 4vw, 2.2rem); color: var(--gold); margin-bottom: 1rem; }
 .system p { color: var(--ink-soft); max-width: 46ch; margin: 0 auto 1.8rem; }
 
 /* Botón flotante de WhatsApp en móvil */
-.wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; display: none; align-items: center; justify-content: center; background: var(--olive); color: var(--cream); box-shadow: 0 6px 18px rgba(42,50,26,0.25); }
+.wa-float { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: 56px; height: 56px; border-radius: 50%; display: none; align-items: center; justify-content: center; background: var(--ink); color: var(--cream); box-shadow: 0 6px 18px rgba(51,43,30,0.25); }
 .wa-float svg { width: 26px; height: 26px; }
 @media (max-width: 640px) { .wa-float { display: inline-flex; } }
 
-.card .kicker { color: var(--olive); }
-/* Romántico: precio en banda roja como el PDF */
-.theme-romantic .plan .price .amount { color: var(--red); }
+.card .kicker { color: var(--gold); }
+.theme-romantic .plan .price .amount { color: var(--gold); }
 .plans.single { margin-inline: auto; }
 
 /* Pie de las tarjetas: el precio y "Ver portafolio" bajan de línea si no caben */
@@ -314,7 +329,6 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
 /* En la portada el botón de WhatsApp ya está en la sección de contacto */
 .is-home .wa-float { display: none !important; }
 /* Pie de las páginas internas: franja tejida en lugar de "Ana is a feeling" */
-.site-footer .weave { margin-inline: calc(var(--gutter) * -1); }
 
 /* Títulos que nunca se parten dentro de una palabra: el tamaño se ajusta a la palabra más larga */
 .fit { container-type: inline-size; min-width: 0; }
@@ -406,7 +420,6 @@ section { padding: clamp(3rem, 8vw, 6rem) 0; }
 
 .foot-links { gap: 0 1.2rem; }
 .foot-links a { padding: 10px 0; }
-.site-footer .weave { margin-inline: calc(50% - 50vw); }
 
 /* El botón flotante espera a que pasen el botón principal y la lista de precios, para no taparlos */
 .wa-float { transition: opacity 0.2s, visibility 0.2s; }

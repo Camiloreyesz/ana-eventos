@@ -1256,6 +1256,12 @@
               "required": false
             },
             {
+              "label": "TikTok (enlace completo)",
+              "name": "tiktokUrl",
+              "widget": "string",
+              "required": false
+            },
+            {
               "label": "Web de Ana (enlace completo)",
               "name": "webUrl",
               "widget": "string",

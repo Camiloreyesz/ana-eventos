@@ -64,6 +64,7 @@ export type Settings = {
   whatsappMessage?: Localized;
   footerNote?: Localized;
   instagramUrl?: string;
+  tiktokUrl?: string;
   webUrl?: string;
   seoDescription?: Localized;
 };

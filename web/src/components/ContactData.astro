@@ -1,0 +1,26 @@
+---
+/** Dirección y teléfono en dos columnas con líneas finas, igual que en la página de enlaces. */
+import { UI, tr, isFallback, type Lang } from '../lib/i18n';
+import { getPortada, type Settings } from '../lib/content';
+interface Props { lang: Lang; settings: Settings }
+const { lang, settings: s } = Astro.props;
+const t = UI[lang];
+const C = getPortada().contact;
+const fb = (v: any) => (isFallback(v, lang) ? 'es' : undefined);
+const address = tr(C.address, lang);
+const MAPS = 'https://www.google.com/maps?cid=2456168044631840564';
+---
+<dl class="contact-data">
+  <div>
+    <dt>{t.addressLabel}</dt>
+    <dd>
+      {address && <span lang={fb(C.address)}>{address.split(/(#\S+)/).map((x) => (x.startsWith('#') ? <span class="nw">{x}</span> : x))}</span>}
+      <span lang={fb(C.location)}>{tr(C.location, lang)}</span>
+      <a href={MAPS} target="_blank" rel="noopener">{t.directions}<span class="sr-only"> {t.newTab}</span></a>
+    </dd>
+  </div>
+  <div>
+    <dt>{t.callLabel}</dt>
+    <dd><a class="tel" href={`tel:+${s.whatsappNumber.replace(/\D/g, '')}`}>(+57) {s.whatsappDisplay}</a></dd>
+  </div>
+</dl>

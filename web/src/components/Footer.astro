@@ -1,23 +1,25 @@
 ---
+import ContactData from './ContactData.astro';
 import { UI, homePath, type Lang } from '../lib/i18n';
 import type { Settings } from '../lib/content';
-interface Props { lang: Lang; settings: Settings; waHref: string }
-const { lang, settings, waHref } = Astro.props;
+interface Props { lang: Lang; settings: Settings; contactData?: boolean }
+const { lang, settings, contactData = true } = Astro.props;
 const t = UI[lang];
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="foot-top">
-      <a href={homePath(lang)}><img src="/logo-ana.png" alt="Ana Caribe + Asia" width="805" height="466" loading="lazy" /></a>
-      <div class="foot-links">
+  {contactData && <div class="wrap"><ContactData lang={lang} settings={settings} /></div>}
+  <div class="weave" role="presentation" aria-hidden="true"></div>
+  <div class="foot-band">
+    <div class="wrap">
+      <a class="foot-logo" href={homePath(lang)} aria-label={`Ana Caribe + Asia, ${t.homeLabel.toLowerCase()}`}><img src="/logo-ana-claro.webp" alt="" width="805" height="466" loading="lazy" /></a>
+      <nav class="foot-links" aria-label={t.footNav}>
         <a href={`${homePath(lang)}#experiencias`}>{t.navExperiences}</a>
-        <a href={waHref} target="_blank" rel="noopener">WhatsApp {settings.whatsappDisplay}<span class="sr-only"> {t.newTab}</span></a>
-        {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener">Instagram<span class="sr-only"> {t.newTab}</span></a>}
+        {settings.instagramUrl && <a href={settings.instagramUrl} target="_blank" rel="noopener">{t.instagramLabel}<span class="sr-only"> {t.newTab}</span></a>}
+        {settings.tiktokUrl && <a href={settings.tiktokUrl} target="_blank" rel="noopener">TikTok<span class="sr-only"> {t.newTab}</span></a>}
         {settings.webUrl && <a href={settings.webUrl} target="_blank" rel="noopener">{t.webLabel}<span class="sr-only"> {t.newTab}</span></a>}
-      </div>
+      </nav>
+      <small>© {year} {settings.siteName}. {t.footerRights}</small>
     </div>
-    <div class="weave" role="presentation" aria-hidden="true"></div>
-    <small>© {year} {settings.siteName}. {t.footerRights}</small>
   </div>
 </footer>

@@ -88,16 +88,19 @@ Tomada de los PDF 2026 y del Manual de Marca de Ana (2022).
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--cream` | `#e5e7d3` | Fondo (color de los PDF) |
-| `--paper` / `--cream-soft` | `#f3f4e8` / `#eceedc` | Tarjetas |
-| `--ink` | `#2a321a` | Texto y botones (verde muy oscuro del manual) |
-| `--olive` | `#6b8756` | Acento (oliva del PDF `#789563`, oscurecido para contraste) |
-| `--red` | `#b51d04` | Solo en Celebraciones románticas |
+| `--cream` | `#f7f4ea` | Fondo |
+| `--paper` | `#fffdf6` | Tarjetas |
+| `--ink` | `#332b1e` | Texto y botones (café) |
+| `--gold` | `#755f33` | Logo, títulos y acentos |
+| `--sand` | `#e6dcc8` | Bloque de la cata |
+| `--line` | `#cfc7b2` | Líneas finas |
+
+Es la misma paleta de la página de enlaces (reservas.anarestaurante.com). Si cambia una, cambiar la otra.
 
 - **Tipografía:** los PDF usan Rexton, Holland Title y Androgy (de pago). En la web se usan sustitutos libres: Krona One para títulos anchos en mayúscula, DM Sans para el cuerpo e Italiana para el título serif de Románticas. Si Ana tiene licencia web de las originales, se cambian en `global.css`.
-- **Recursos gráficos:** etiqueta verde con letras espaciadas ("MENU BY [ANA]"), estrella de 4 puntas como viñeta, línea "ANA IS ——— A FEELING", bloque "BOOK NOW" con el teléfono.
-- **Temas por portafolio:** `olive` (general), `dark` (corporativos) y `romantic` (rojo, serif, foto tenue de fondo).
-- **Archivos:** logo en `web/public/logo-ana.png`. Ilustraciones en `web/public/ilustraciones/`: omakase, corporativo-dinner, corporativo-lunch, eventos, mix-night, brunch, celebracion y romanticas-foto.
+- **Recursos gráficos:** etiqueta dorada con letras espaciadas ("MENU BY [ANA]"), estrella de 4 puntas como viñeta, línea "ANA IS ——— A FEELING", bloque "BOOK NOW" con el teléfono.
+- **Temas por portafolio:** `olive` (general), `dark` (corporativos) y `romantic` (letra serif).
+- **Archivos:** logo en `web/public/logo-ana-dorado.webp` (el negro queda en `logo-ana.png`). Ilustraciones en `web/public/ilustraciones/`: omakase, corporativo-dinner, corporativo-lunch, eventos, mix-night, brunch, celebracion y romanticas-foto.
 
 ## 7. Cómo trabajar en este proyecto
 
@@ -146,5 +149,6 @@ Ruta típica en el panel para cambiar un precio: **Portafolios** → abrir el po
 ## 11. Actualización 28 dic 2026 (revisión de diseño, aprobada por Camilo)
 - En celular: botón de WhatsApp en la portada y fotos solas, a todo el ancho. El botón flotante aparece después de la lista de precios.
 - Páginas de portafolio: listas con líneas finas en lugar de cajas; el resumen de menús y «Otras experiencias» son listas. En Románticas la foto va aparte, sin velo ni texto encima.
-- `--olive` pasó a `#4a6339` y `--radius` a `0`. Los títulos de sección ya no llevan mayúscula en cada palabra.
+- `--radius` pasó a `0`. Los colores se unificaron después con la página de enlaces (ver sección 6). Los títulos de sección ya no llevan mayúscula en cada palabra.
 - Si una categoría tiene un solo portafolio, su ficha en la portada abre ese portafolio directo.
+- Pie de página único para toda la web (`Footer.astro`): dirección y teléfono en dos columnas con líneas finas (`ContactData.astro`), franja tejida y banda café con logo claro (`logo-ana-claro.webp`) y enlaces (Experiencias, Instagram, TikTok, Web de Ana). En la portada los datos van en el bloque de contacto (`footerData={false}`).

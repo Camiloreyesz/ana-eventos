@@ -142,3 +142,9 @@ Ruta típica en el panel para cambiar un precio: **Portafolios** → abrir el po
 - Agregados apple-touch-icon.png y favicon.ico.
 - Vista previa para WhatsApp/redes: imágenes `web/public/og/og-eventos-es.jpg` y `og-eventos-en.jpg` (1200×630, ilustración de la mesa + logo). La raíz "/" ya no redirige desde el servidor (se quitó el 302 de netlify.toml): sirve su propia página con Open Graph y redirige en el navegador a /es/ o /en/.
 - Encuesta anónima "¿Cómo nos conociste?": página `/es/encuesta/` y `/en/survey/` (noindex, fuera del sitemap) y tarjeta flotante en el resto de la web (`SurveyNudge.astro`). Preguntas: origen, edad por rangos y sexo; valores siempre en español (`lib/encuesta.ts`). Las respuestas llegan a `/api/encuesta` (`netlify/functions/encuesta.mts`) y se guardan en Netlify Blobs (almacén `encuesta`) sin IP, hora, código de visitante ni texto libre. Los totales se leen con GET y una clave (en el código solo está su huella). El formulario viejo de Netlify Forms `como-nos-conociste` conserva las respuestas anteriores a este cambio.
+
+## 11. Actualización 28 dic 2026 (revisión de diseño, aprobada por Camilo)
+- En celular: botón de WhatsApp en la portada y fotos solas, a todo el ancho. El botón flotante aparece después de la lista de precios.
+- Páginas de portafolio: listas con líneas finas en lugar de cajas; el resumen de menús y «Otras experiencias» son listas. En Románticas la foto va aparte, sin velo ni texto encima.
+- `--olive` pasó a `#4a6339` y `--radius` a `0`. Los títulos de sección ya no llevan mayúscula en cada palabra.
+- Si una categoría tiene un solo portafolio, su ficha en la portada abre ese portafolio directo.

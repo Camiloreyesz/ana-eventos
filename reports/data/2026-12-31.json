@@ -1,0 +1,28 @@
+{
+  "periodo": "2026-12-28 a 2026-12-31 (28 dic desde 9:14 a. m., 31 dic hasta 7:43 a. m.)",
+  "fuente": "Netlify (solo personas)",
+  "personas": 9,
+  "personas_que_volvieron": 2,
+  "pais_conexion": {
+    "Colombia": 6,
+    "Estados Unidos": 1,
+    "Brasil": 1,
+    "Georgia": 1
+  },
+  "paginas_vistas": 13,
+  "compartida_whatsapp_redes": 30,
+  "por_dia": {
+    "2026-12-28": { "personas": 6, "vistas": 7 },
+    "2026-12-29": { "personas": 3, "vistas": 4 },
+    "2026-12-30": { "personas": 2, "vistas": 2 },
+    "2026-12-31": { "personas": 0, "vistas": 0 }
+  },
+  "por_seccion": {
+    "inicio": { "vistas": 8, "personas": 5 },
+    "portafolio:menus-para-eventos": { "vistas": 2, "personas": 2 },
+    "portafolio:celebraciones-romanticas": { "vistas": 1, "personas": 1 },
+    "categoria:celebraciones": { "vistas": 1, "personas": 1 },
+    "encuesta": { "vistas": 1, "personas": 1 }
+  },
+  "nota": "Sin IPs ni datos personales. Sin bots, rastreadores ni vistas previas de enlaces. Encuesta sin leer en esta corrida: la próxima debe leerla desde 2026-12-28."
+}
